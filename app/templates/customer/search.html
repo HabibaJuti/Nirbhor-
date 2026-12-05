@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% from 'macros.html' import stars with context %}{% block title %}{{ t('nav_find_workers') }}{% endblock %}
+{% block content %}<div class="max-w-[1280px] mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-6">
+<section class="bg-soft-green-bg rounded-xl border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+  <h1 class="font-headline text-headline-md md:text-headline-lg">{{ tr('আপনার বাসার জন্য বিশ্বস্ত কর্মী খুঁজুন', 'Find trusted workers for your home') }}</h1>
+  <form method="get" class="flex flex-col gap-4">
+    <div data-loc-group class="grid grid-cols-2 lg:grid-cols-4 gap-3" data-sel-division="{{ f.get('division_id','') }}" data-sel-district="{{ f.get('district_id','') }}" data-sel-upazila="{{ f.get('upazila_id','') }}">
+      {% for k, bn, en in [('division','বিভাগ','Division'),('district','জেলা','District'),('upazila','উপজেলা','Upazila')] %}
+      <select name="{{ k }}_id" data-loc="{{ k }}" aria-label="{{ tr(bn, en) }}" class="min-h-[48px] px-3 rounded-md bg-light-surface border border-light-outline-variant"><option value="">{{ tr(bn, en) }}: {{ tr('সব', 'All') }}</option></select>{% endfor %}
+      <input name="area" value="{{ f.get('area','') }}" placeholder="{{ t('lbl_area') }}" class="min-h-[48px] px-3 rounded-md bg-light-surface border border-light-outline-variant">
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <select name="category_id" aria-label="{{ t('lbl_category') }}" class="min-h-[48px] px-3 rounded-md bg-light-surface border border-light-outline-variant"><option value="">{{ t('lbl_category') }}: {{ tr('সব', 'All') }}</option>{% for c in cats %}<option value="{{ c.id }}" {% if f.get('category_id') == c.id|string %}selected{% endif %}>{{ c.name(lang) }}</option>{% endfor %}</select>
+      <select name="duration_id" aria-label="{{ t('lbl_duration') }}" class="min-h-[48px] px-3 rounded-md bg-light-surface border border-light-outline-variant"><option value="">{{ t('lbl_duration') }}: {{ tr('সব', 'All') }}</option>{% for d in durs %}<option value="{{ d.id }}" {% if f.get('duration_id') == d.id|string %}selected{% endif %}>{{ d.name(lang) }}</option>{% endfor %}</select>
+      <button class="min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-2 col-span-2 lg:col-span-1"><span class="material-symbols-outlined">search</span>{{ t('btn_search') }}</button>
+    </div>
+  </form>
+</section>
+<section class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+{% for c in cards %}{% set w = c.w %}
+<a href="{{ url_for('customer.worker_public', wid=w.id) }}" class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col gap-3 hover:border-light-primary shadow-sm">
+  <div class="flex items-center gap-3">
+    {% if w.documents|selectattr('kind','equalto','photo')|list %}<img src="{{ url_for('main.worker_photo', wid=w.id) }}" alt="" class="w-14 h-14 rounded-full object-cover border border-light-primary">{% else %}<span class="w-14 h-14 rounded-full bg-light-secondary-container flex items-center justify-center"><span class="material-symbols-outlined">person</span></span>{% endif %}
+    <div class="min-w-0"><div class="font-headline text-title-md truncate">{{ w.user.name }}{% if w.user.is_demo %} <span class="text-[10px] px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container align-middle">{{ t('demo_badge') }}</span>{% endif %}</div>
+      <div>{{ stars(c.avg, c.n) }}</div></div></div>
+  <div class="flex items-center gap-1.5 text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined text-[18px]">location_on</span>{{ w.location_text(lang) }}</div>
+  <div class="flex items-center gap-1.5 text-body-md"><span class="material-symbols-outlined text-[18px] text-success">verified_user</span>{{ tr('NID যাচাইকৃত', 'NID verified') }} · {{ w.experience_years|bn_num }} {{ tr('বছরের অভিজ্ঞতা', 'yrs experience') }}</div>
+  <div class="flex flex-wrap gap-2">{% for r in c.rates %}<span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-label-md">{{ r.category.name(lang) }} · {{ r.duration.name(lang) }} · {{ r.rate|taka }}</span>{% endfor %}</div>
+</a>{% else %}<p class="text-light-on-surface-variant col-span-full">{{ tr('এই ফিল্টারে কোনো কর্মী পাওয়া যায়নি।', 'No workers match these filters.') }}</p>{% endfor %}
+</section></div>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'worker/reg_base.html' %}
+{% block step_title %}{{ tr('কোন দিন কাজ করতে পারবেন', 'When are you available') }}{% endblock %}
+{% block step_body %}
+<div class="grid grid-cols-4 sm:grid-cols-7 gap-2">{% for d in range(7) %}
+  <label class="cursor-pointer"><input type="checkbox" name="days" value="{{ d }}" class="peer sr-only" {% if d in avail %}checked{% endif %}>
+    <span class="min-h-[52px] rounded-md border border-light-outline-variant flex items-center justify-center font-label text-label-md peer-checked:bg-light-primary peer-checked:text-light-on-primary peer-checked:border-light-primary peer-focus-visible:ring-2">{{ t('weekday_' ~ d) }}</span></label>{% endfor %}</div>
+{% set a = (avail.values()|list|first) if avail else none %}
+<div class="grid grid-cols-2 gap-4">
+  {% for name, bn, en, val in [('start_hour','শুরু','From',a.start_hour if a else 8),('end_hour','শেষ','To',a.end_hour if a else 20)] %}
+  <div class="flex flex-col gap-1.5"><label class="font-label text-label-md" for="{{ name }}">{{ tr(bn, en) }}</label>
+    <select id="{{ name }}" name="{{ name }}" class="min-h-[48px] px-3 rounded-md border border-light-outline-variant">{% for h in range(0, 25) %}<option value="{{ h }}" {% if h == val %}selected{% endif %}>{{ ('%02d:00' % h)|bn_num }}</option>{% endfor %}</select></div>{% endfor %}
+</div>{% endblock %}

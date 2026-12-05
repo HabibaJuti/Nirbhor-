@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% block content %}
+<section class="bg-soft-green-bg border-b border-light-outline-variant">
+  <div class="max-w-[1280px] mx-auto px-4 md:px-6 py-12 md:py-20 grid lg:grid-cols-2 gap-10 items-center">
+    <div class="flex flex-col gap-5">
+      <span class="self-start px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant text-label-md text-light-primary">{{ tr('NID যাচাইকৃত কর্মী', 'NID-checked workers') }}</span>
+      <h1 class="font-headline text-display-lg-mobile md:text-display-lg">{{ tr('আপনার বাসার জন্য বিশ্বস্ত গৃহকর্মী', 'Trusted household workers for your home') }}</h1>
+      <p class="text-body-lg text-light-on-surface-variant">{{ tr('মুখে বলে অথবা লিখে — সহজে কাজ খুঁজুন, কর্মী নিয়োগ করুন। ঘণ্টা, দিন বা মাস — যেভাবে দরকার।', 'Speak or type — find work or hire help by the hour, day or month.') }}</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="{{ url_for('auth.register') }}" class="min-h-[52px] px-6 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg flex items-center gap-2"><span class="material-symbols-outlined">person_add</span>{{ tr('শুরু করুন', 'Get started') }}</a>
+        <a href="{{ url_for('auth.login') }}" class="min-h-[52px] px-6 rounded-md border border-light-primary text-light-primary font-label text-label-lg flex items-center">{{ t('nav_login') }}</a>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      {% for c in categories %}
+      <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col gap-3">
+        <span class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined">{{ c.icon }}</span></span>
+        <div class="font-headline text-title-md">{{ c.name(lang) }}</div>
+        <div class="text-body-sm text-light-on-surface-variant">{{ tr('ঘণ্টা · দৈনিক · মাসিক', 'Hourly · Daily · Monthly') }}</div>
+      </div>{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="max-w-[1280px] mx-auto px-4 md:px-6 py-12 grid md:grid-cols-3 gap-5">
+  {% for icon, bn, en, dbn, den in [('record_voice_over','ভয়েস সহায়তা','Voice assistance','বাংলায় বলুন, আমরা লিখে দেব। কিবোর্ডও সবসময় আছে।','Speak in Bangla and we fill it in. The keyboard is always there.'),('verified_user','যাচাইকৃত কর্মী','Verified workers','NID ও ছবি অ্যাডমিন নিজে যাচাই করেন।','Admins review NID and photo manually.'),('sos','জরুরি সাহায্য','Emergency help','এক ট্যাপে জরুরি অনুরোধ ও সরাসরি ফোন নম্বর।','One-tap emergency request and direct call numbers.')] %}
+  <div class="bg-light-surface rounded-xl border border-light-outline-variant p-6 flex flex-col gap-2">
+    <span class="material-symbols-outlined text-light-primary text-[32px]">{{ icon }}</span>
+    <h2 class="font-headline text-title-lg">{{ tr(bn, en) }}</h2><p class="text-body-md text-light-on-surface-variant">{{ tr(dbn, den) }}</p></div>{% endfor %}
+</section>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'worker/reg_base.html' %}{% from 'macros.html' import badge with context %}
+{% block step_title %}{{ tr('যাচাই ও জমা', 'Review & submit') }}{% endblock %}
+{% block step_body %}
+<dl class="grid sm:grid-cols-2 gap-4 text-body-md">
+  <div><dt class="text-light-on-surface-variant">{{ t('lbl_name') }}</dt><dd class="font-label text-label-lg">{{ current_user.name }}</dd></div>
+  <div><dt class="text-light-on-surface-variant">{{ t('lbl_phone') }}</dt><dd class="font-mono">{{ current_user.phone|bn_num }}</dd></div>
+  <div class="sm:col-span-2"><dt class="text-light-on-surface-variant">{{ tr('ঠিকানা', 'Location') }}</dt><dd>{{ w.location_text(lang) or '—' }}</dd></div>
+  <div><dt class="text-light-on-surface-variant">NID</dt><dd>{% if nid %}{{ ('•' * (nid|length - 4) + nid[-4:])|bn_num }}{% else %}—{% endif %}</dd></div>
+  <div><dt class="text-light-on-surface-variant">{{ tr('ছবি', 'Images') }}</dt><dd>{{ tr('NID সামনে/পেছনে', 'NID front/back') }}: {{ '✔' if front and back else '✖' }} · {{ tr('ছবি/সেলফি', 'photo/selfie') }}: {{ '✔' if photo and face else '✖' }}</dd></div>
+  <div class="sm:col-span-2"><dt class="text-light-on-surface-variant">{{ tr('সেবা', 'Services') }}</dt><dd>{% for r in w.rates %}<span class="inline-block mr-2 mb-1 px-2.5 py-1 rounded-full bg-light-secondary-container text-label-md">{{ r.category.name(lang) }} · {{ r.duration.name(lang) }} · {{ r.rate|taka }}</span>{% else %}—{% endfor %}</dd></div>
+  <div><dt class="text-light-on-surface-variant">{{ t('lbl_status') }}</dt><dd>{{ badge(w.verification_status) }}</dd></div>
+</dl>
+<p class="text-body-md text-light-on-surface-variant">{{ tr('জমা দিলে অ্যাডমিন আপনার তথ্য যাচাই করবেন। অনুমোদনের পর গ্রাহকরা আপনাকে খুঁজে পাবেন।', 'After you submit, an admin reviews your details. Customers can find you once approved.') }}</p>
+{% endblock %}

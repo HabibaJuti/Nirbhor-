@@ -1,0 +1,26 @@
+{% extends 'base.html' %}{% from 'macros.html' import mic with context %}{% block title %}{{ t('nav_help') }}{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 md:px-6 py-8 flex flex-col gap-6">
+  <h1 class="font-headline text-headline-md">{{ tr('ভয়েস নির্দেশনা', 'Voice instructions') }}</h1>
+  <div class="bg-soft-green-bg border border-light-outline-variant rounded-xl p-5 text-body-lg">{{ tr('মাইক বোতাম চাপুন, বাংলায় বলুন। আমরা যা বুঝেছি তা দেখাব — ঠিক হলে নিশ্চিত করুন। ভয়েস কাজ না করলে সবসময় লিখে দিতে পারবেন।', 'Tap the mic and speak. We show what we understood — confirm if correct. If voice does not work you can always type.') }}</div>
+  <div class="bg-light-surface border border-light-outline-variant rounded-xl p-5">
+    <h2 class="font-headline text-title-lg mb-3">{{ tr('যা বলা যাবে', 'Things you can say') }}</h2>
+    <ul class="flex flex-col gap-2 text-body-lg">
+      {% for bn, en in [('“আমার কাজ দেখাও।”','"Show my work."'),('“আমার বুকিং দেখাও।”','"Show my bookings."'),('“আমার টাকা দেখাও।”','"Show my money."'),('“আমি কাজটি গ্রহণ করব।” (কাজের কার্ডে)','"I will accept the job." (on a job card)'),('“আমি কাজটি প্রত্যাখ্যান করছি।”','"I reject the job."'),('“জরুরি সাহায্য দরকার।” (শুধু জরুরি পাতা খোলে)','"I need emergency help." (only opens the SOS page)')] %}
+      <li class="flex gap-2"><span class="material-symbols-outlined text-light-primary">mic</span>{{ tr(bn, en) }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% if current_user %}
+  <div class="bg-light-surface border border-light-outline-variant rounded-xl p-5 flex items-center gap-4">
+    <div class="flex-1"><h2 class="font-headline text-title-lg">{{ tr('এখনই চেষ্টা করুন', 'Try it now') }}</h2><p class="text-body-md text-light-on-surface-variant">{{ tr('মাইক চেপে একটি কমান্ড বলুন।', 'Tap the mic and say a command.') }}</p></div>
+    {{ mic('command', '', 'আপনি কী করতে চান?', 'What would you like to do?') }}
+  </div>{% endif %}
+  <div class="bg-light-warning-container bg-warning-container text-on-warning-container rounded-xl p-5 text-body-md">{{ tr('গোপনীয়তা: পিন মুখে বললে অন্যরা শুনতে পারে — নম্বর প্যাড ব্যবহার করা নিরাপদ। রেকর্ড করা শব্দ সংরক্ষণ করা হয় না।', 'Privacy: others may overhear a spoken PIN — the keypad is safer. Recordings are not stored.') }}</div>
+  <form method="post" action="{{ url_for('customer.complaint') }}" class="bg-light-surface border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3 {{ '' if current_user and current_user.role in ('worker','customer') else 'hidden' }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2 class="font-headline text-title-lg">{{ tr('অভিযোগ জানান', 'Report a problem') }}</h2>
+    <input name="subject" required maxlength="120" placeholder="{{ tr('বিষয়', 'Subject') }}" class="min-h-[48px] px-4 rounded-md border border-light-outline-variant">
+    <textarea name="body" rows="3" maxlength="1000" placeholder="{{ tr('বিস্তারিত', 'Details') }}" class="px-4 py-3 rounded-md border border-light-outline-variant"></textarea>
+    <button class="self-start min-h-[48px] px-6 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">{{ t('btn_submit') }}</button>
+  </form>
+</div>{% endblock %}

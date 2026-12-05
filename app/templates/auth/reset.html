@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% from 'macros.html' import field with context %}{% block title %}{{ tr('পিন রিসেট', 'Reset PIN') }}{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto px-4 py-10">
+<form method="post" class="bg-light-surface rounded-xl border border-light-outline-variant p-6 md:p-8 flex flex-col gap-5" autocomplete="off">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="stage" value="{{ stage }}">
+  <h1 class="font-headline text-headline-md">{{ tr('পিন রিসেট', 'Reset PIN') }}</h1>
+  {{ field('phone','মোবাইল নম্বর','Mobile number','tel',phone,voice='phone',prompt_bn='আপনার মোবাইল নম্বরটি বলুন।',prompt_en='Say your mobile number.',inputmode='numeric',mono=True) }}
+  {% if stage == 'confirm' %}
+    {% if shown_code %}<div class="rounded-md bg-warning-container text-on-warning-container p-3 text-body-md">{{ tr('ডেমো মোড: SMS সংযুক্ত নেই, তাই কোড এখানে দেখানো হলো:', 'Demo mode: no SMS gateway is connected, so the code is shown here:') }} <b class="font-mono">{{ shown_code }}</b></div>{% endif %}
+    {{ field('code','৬ সংখ্যার কোড','6-digit code','text','',inputmode='numeric',maxlength=6,mono=True) }}
+    {{ field('pin','নতুন ৪ সংখ্যার পিন','New 4-digit PIN','password','',maxlength=4,inputmode='numeric',mono=True,autocomplete='new-password') }}
+  {% endif %}
+  <button class="min-h-[52px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">{{ tr('পরবর্তী', 'Continue') if stage=='request' else tr('পিন বদলান', 'Change PIN') }}</button>
+</form></div>{% endblock %}

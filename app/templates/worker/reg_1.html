@@ -1,0 +1,3 @@
+{% extends 'worker/reg_base.html' %}{% from 'macros.html' import loc_fields with context %}
+{% block step_title %}{{ tr('আপনার ঠিকানা', 'Your location') }}{% endblock %}
+{% block step_body %}<p class="text-body-md text-light-on-surface-variant">{{ tr('কাজ পেতে সঠিক এলাকা দিন। গ্রাহকরা এলাকা দেখে কর্মী খোঁজেন।', 'Customers search by area, so enter it accurately.') }}</p>{{ loc_fields(w, with_gps=True) }}{% endblock %}

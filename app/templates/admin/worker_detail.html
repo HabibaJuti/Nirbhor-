@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% from 'macros.html' import badge with context %}{% block title %}{{ w.user.name }}{% endblock %}
+{% block content %}<div class="max-w-[1280px] mx-auto px-4 md:px-6 py-6 grid lg:grid-cols-12 gap-6">
+<section class="lg:col-span-7 flex flex-col gap-4">
+  <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col gap-2"><div class="flex justify-between"><h1 class="font-headline text-headline-md">{{ w.user.name }}</h1>{{ badge(w.verification_status) }}</div>
+    <p class="font-mono">{{ w.user.phone }}</p><p>{{ w.location_text(lang) }} — {{ w.address }}</p>
+    <p><b>NID:</b> <span class="font-mono">{{ nid or '—' }}</span></p><p>{{ w.experience_years }} {{ tr('বছরের অভিজ্ঞতা', 'yrs experience') }}</p></div>
+  <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col gap-3"><h2 class="font-headline text-title-lg">{{ tr('গোপন নথি', 'Private documents') }}</h2>
+    <div class="grid sm:grid-cols-2 gap-4">{% for d in w.documents %}<div class="flex flex-col gap-1"><span class="font-label text-label-md">{{ d.kind }}</span><a href="{{ url_for('admin.document', did=d.id) }}" target="_blank" rel="noopener"><img src="{{ url_for('admin.document', did=d.id) }}" alt="{{ d.kind }}" class="w-full max-h-64 object-contain rounded-md border border-light-outline-variant bg-light-surface-container"></a>
+      {% if d.ocr_hint %}<pre class="text-[12px] whitespace-pre-wrap bg-light-surface-container p-2 rounded">{{ d.ocr_hint }}</pre><span class="text-body-sm text-warning">{{ tr('স্বয়ংক্রিয় ইঙ্গিত — আসল হওয়ার প্রমাণ নয়', 'Automatic hint — not proof of authenticity') }}</span>{% endif %}</div>{% else %}<p>—</p>{% endfor %}</div></div>
+</section>
+<section class="lg:col-span-5 flex flex-col gap-4">
+  <form method="post" action="{{ url_for('admin.verify', wid=w.id) }}" class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col gap-3"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2 class="font-headline text-title-lg">{{ tr('সিদ্ধান্ত', 'Decision') }}</h2>
+    <p class="text-body-sm text-light-on-surface-variant">{{ tr('NID ছবির নাম, নম্বর ও সেলফি নিজে মিলিয়ে দেখুন। স্বয়ংক্রিয় OCR প্রমাণ নয়।', 'Compare NID name, number and selfie yourself. Automatic OCR is not proof.') }}</p>
+    <textarea name="note" rows="2" maxlength="300" placeholder="{{ tr('মন্তব্য (বাতিলের ক্ষেত্রে আবশ্যক)', 'Note (required when rejecting)') }}" class="px-4 py-3 rounded-md border border-light-outline-variant"></textarea>
+    <div class="flex gap-3"><button name="decision" value="approved" class="flex-1 min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">{{ tr('অনুমোদন', 'Approve') }}</button><button name="decision" value="rejected" class="flex-1 min-h-[48px] rounded-md border border-light-error text-light-error font-label text-label-lg">{{ tr('বাতিল', 'Reject') }}</button></div></form>
+  <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5"><h2 class="font-headline text-title-lg mb-2">{{ tr('ইতিহাস', 'History') }}</h2>{% for h in history %}<div class="border-t border-light-outline-variant py-2 text-body-md">{{ h.created_at|dt }} — <b>{{ h.status }}</b> {{ h.note or '' }}</div>{% else %}—{% endfor %}</div>
+</section></div>{% endblock %}

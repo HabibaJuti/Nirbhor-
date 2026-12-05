@@ -1,0 +1,15 @@
+{% extends 'worker/reg_base.html' %}{% from 'macros.html' import field with context %}
+{% block step_title %}{{ tr('NID যাচাই', 'NID verification') }}{% endblock %}
+{% block step_body %}
+<div class="rounded-md bg-light-tertiary-container text-light-on-tertiary-container p-3 text-body-md flex gap-2"><span class="material-symbols-outlined">lock</span>{{ tr('আপনার NID ছবি গোপনে রাখা হয়। শুধু অনুমোদিত অ্যাডমিন দেখতে পারেন, কখনও প্রকাশ্যে নয়।', 'Your NID images are stored privately. Only authorised admins can view them; they are never public.') }}</div>
+{{ field('nid','NID নম্বর (১০, ১৩ বা ১৭ সংখ্যা)','NID number (10, 13 or 17 digits)','text',nid,inputmode='numeric',maxlength=17,mono=True) }}
+<div class="grid sm:grid-cols-2 gap-4">
+  {% for name, bn, en, doc in [('nid_front','NID সামনের পাশ','NID front',front),('nid_back','NID পেছনের পাশ','NID back',back)] %}
+  <div class="flex flex-col gap-2"><label class="font-label text-label-md" for="{{ name }}">{{ tr(bn, en) }}</label>
+    <input id="{{ name }}" name="{{ name }}" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" {% if not doc %}required{% endif %}
+      class="text-body-md file:mr-3 file:min-h-[44px] file:px-4 file:rounded-md file:border-0 file:bg-light-primary file:text-light-on-primary">
+    {% if doc %}<img src="{{ url_for('admin.document', did=doc.id) }}" alt="" class="h-32 w-full object-cover rounded-md border border-light-outline-variant"><span class="text-body-sm text-success">{{ tr('আপলোড হয়েছে — নতুন ছবি দিলে বদলাবে', 'Uploaded — choose a file to replace') }}</span>{% endif %}
+    <span class="text-body-sm text-light-on-surface-variant">{{ tr('ফোনে ক্যামেরা খুলবে। JPG/PNG/WEBP, সর্বোচ্চ ৮ MB।', 'Opens the camera on phones. JPG/PNG/WEBP, max 8 MB.') }}</span></div>{% endfor %}
+</div>
+<p class="text-body-sm text-light-on-surface-variant">{{ tr('দ্রষ্টব্য: স্বয়ংক্রিয় OCR/বারকোড কেবল অ্যাডমিনের জন্য ইঙ্গিত; এটি NID আসল হওয়ার প্রমাণ নয়। অ্যাডমিন নিজে যাচাই করেন।', 'Note: any automatic OCR/barcode result is only a hint for admins and is not proof the NID is genuine. An admin reviews it manually.') }}</p>
+{% endblock %}

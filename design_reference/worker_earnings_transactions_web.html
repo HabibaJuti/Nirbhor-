@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="bn"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>কর্মীর আয় ও লেনদেন — নির্ভর (Nirbhor)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'voice-active': '#1D6FA5',
+        'voice-pulse': '#E7F2FF',
+        'soft-green-bg': '#E6F4EC',
+        'light-primary': '#006037',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B7A4B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#54615B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E6DE',
+        'light-on-secondary-container': '#121E19',
+        'light-tertiary': '#005787',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E7F2FF',
+        'light-on-tertiary-container': '#001D32',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF9',
+        'light-on-background': '#111C2D',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E6ECE9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F7F5',
+        'light-surface-container': '#EBF2EE',
+        'light-surface-container-high': '#E2ECE7',
+        'light-surface-container-highest': '#D8E6DE',
+        'light-on-surface': '#111C2D',
+        'light-surface-variant': '#DAE5DA',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A70',
+        'light-outline-variant': '#BEC9BE',
+        'light-inverse-surface': '#263143',
+        'light-inverse-on-surface': '#ECF1FF',
+        'light-inverse-primary': '#80D9A1',
+        'dark-primary': '#80D9A1',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B7A4B',
+        'dark-on-primary-container': '#ACFFC8',
+        'dark-secondary': '#BCCAC2',
+        'dark-on-secondary': '#27332E',
+        'dark-secondary-container': '#3D4A44',
+        'dark-on-secondary-container': '#E6F4EC',
+        'dark-tertiary': '#94CCFF',
+        'dark-on-tertiary': '#003352',
+        'dark-tertiary-container': '#1F70A6',
+        'dark-on-tertiary-container': '#E0EEFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#081425',
+        'dark-on-background': '#D8E3FB',
+        'dark-surface': '#0F1B2D',
+        'dark-surface-dim': '#081425',
+        'dark-surface-bright': '#2F3A4C',
+        'dark-surface-container-lowest': '#040E1F',
+        'dark-surface-container-low': '#111C2D',
+        'dark-surface-container': '#152031',
+        'dark-surface-container-high': '#1F2A3C',
+        'dark-surface-container-highest': '#2A3548',
+        'dark-on-surface': '#D8E3FB',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BEC9BE',
+        'dark-outline': '#88948A',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#D8E3FB',
+        'dark-inverse-on-surface': '#263143',
+        'dark-inverse-primary': '#006D3F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Instrument Sans', 'Hind Siliguri', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Worker Web Header -->
+    <header class="bg-light-surface border-b border-light-outline-variant sticky top-0 z-20">
+      <div class="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">home_health</span>
+            </div>
+            <span class="font-headline text-title-lg text-light-on-surface" data-bn="নির্ভর" data-en="Nirbhor">নির্ভর</span>
+          </a>
+          <nav class="hidden md:flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5" data-bn="কাজ খুঁজুন" data-en="Find Work">কাজ খুঁজুন</a>
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5" data-bn="আমার কাজ" data-en="My Work">আমার কাজ</a>
+            <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5" data-bn="আমার টাকা ও লেনদেন" data-en="Earnings &amp; History">আমার টাকা ও লেনদেন</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="toggleLang()" id="lang-btn" class="px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm">English</button>
+          <div class="flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCl93SQWqUBQystObG8G8A8ohd9_gopJYqTLIUOXonXpXJQH21pVJHaVs-zHBPUKjaHqMHWS4EXqNfRnFFQ65GjZEklAdScOKL-ugmb8CeT0nfHAINIsUIKRy0po3HlZiOf-VyUWl7JBOdr5xdJ4A6ykFx4WSNeuoKBQWZApDUihux0AZtiMOYi-xRJffTxJBLfEk1tdd57Cs24mfan6oqCBVhqGXuzcCcpR8g-NWDC7iMk5tQlbw" alt="রহিমা বেগম" class="w-9 h-9 rounded-full object-cover border border-light-primary">
+            <span class="hidden sm:inline font-label text-label-md text-light-on-surface" data-bn="রহিমা বেগম" data-en="Rahima Begum">রহিমা বেগম</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[1280px] w-full mx-auto px-6 py-8 flex flex-col gap-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-bn="আমার আয় ও লেনদেনের ইতিহাস" data-en="My Earnings &amp; Transaction History">আমার আয় ও লেনদেনের ইতিহাস</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-bn="bKash ও Nagad এর মাধ্যমে সরাসরি টাকা উত্তোলন করুন।" data-en="Withdraw earnings directly via bKash or Nagad.">bKash ও Nagad এর মাধ্যমে সরাসরি টাকা উত্তোলন করুন।</p>
+        </div>
+        <button type="button" class="min-h-[48px] px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg inline-flex items-center gap-2 w-fit">
+          <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+          <span data-bn="টাকা উত্তোলন করুন" data-en="Withdraw Money">টাকা উত্তোলন করুন</span>
+        </button>
+      </div>
+
+      <!-- Earnings KPI Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-soft-green-bg rounded-xl border border-light-primary p-5 flex flex-col gap-1">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-bn="এই মাসের মোট আয়" data-en="Total This Month">এই মাসের মোট আয়</span>
+          <span class="font-headline text-headline-lg text-light-primary tabular-nums">৳ ১৪,৫০০</span>
+        </div>
+        <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col gap-1">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-bn="উত্তোলনযোগ্য ব্যালেন্স" data-en="Available Balance">উত্তোলনযোগ্য ব্যালেন্স</span>
+          <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">৳ ৫,৮০০</span>
+        </div>
+        <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col gap-1">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-bn="মোট সম্পন্ন কাজ" data-en="Completed Jobs">মোট সম্পন্ন কাজ</span>
+          <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">১২টি</span>
+        </div>
+      </section>
+
+      <!-- Transaction History Table -->
+      <section class="bg-light-surface rounded-xl border border-light-outline-variant p-6 flex flex-col gap-4">
+        <h2 class="font-headline text-title-lg text-light-on-surface" data-bn="লেনদেনের তালিকা" data-en="Transaction History">লেনদেনের তালিকা</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant text-body-sm text-light-on-surface-variant">
+                <th class="py-3 pr-4 font-label" data-bn="লেনদেন আইডি" data-en="Transaction ID">লেনদেন আইডি</th>
+                <th class="py-3 pr-4 font-label" data-bn="তারিখ" data-en="Date">তারিখ</th>
+                <th class="py-3 pr-4 font-label" data-bn="মাধ্যম" data-en="Method">মাধ্যম</th>
+                <th class="py-3 pr-4 font-label" data-bn="পরিমাণ" data-en="Amount">পরিমাণ</th>
+                <th class="py-3 font-label text-right" data-bn="অবস্থা" data-en="Status">অবস্থা</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant text-body-md">
+              <tr>
+                <td class="py-3.5 pr-4 font-mono text-mono-md text-light-on-surface">TRX-89241</td>
+                <td class="py-3.5 pr-4 text-light-on-surface-variant">৩ ডিসেম্বর ২০২৬</td>
+                <td class="py-3.5 pr-4 font-medium text-light-on-surface">bKash</td>
+                <td class="py-3.5 pr-4 font-label text-light-primary tabular-nums">৳ ৮০০</td>
+                <td class="py-3.5 text-right"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-bn="সম্পন্ন" data-en="Completed">সম্পন্ন</span></td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-mono text-mono-md text-light-on-surface">TRX-89105</td>
+                <td class="py-3.5 pr-4 text-light-on-surface-variant">১ ডিসেম্বর ২০২৬</td>
+                <td class="py-3.5 pr-4 font-medium text-light-on-surface">Nagad</td>
+                <td class="py-3.5 pr-4 font-label text-light-primary tabular-nums">৳ ১,২০০</td>
+                <td class="py-3.5 text-right"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-bn="সম্পন্ন" data-en="Completed">সম্পন্ন</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let lang = 'bn';
+    function toggleLang() {
+      lang = lang === 'bn' ? 'en' : 'bn';
+      document.getElementById('lang-btn').textContent = lang === 'bn' ? 'English' : 'বাংলা';
+      document.querySelectorAll('[data-bn]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    }
+  </script>
+
+
+</body></html>

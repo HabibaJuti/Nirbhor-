@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Sandbox{% endblock %}
+{% block content %}<div class="max-w-md mx-auto px-4 py-8 flex flex-col gap-4">
+  <div class="rounded-xl border-2 border-dashed border-warning bg-warning-container text-on-warning-container p-6 flex flex-col gap-3">
+    <h1 class="font-headline text-headline-sm">SANDBOX — {{ t('pay_' ~ p.method) }}</h1>
+    <p>{{ tr('এটি একটি নকল চেকআউট। কোনো আসল টাকা স্থানান্তর হচ্ছে না। কোনো পিন দেবেন না।', 'This is a simulated checkout. No real money moves. Do not enter any PIN.') }}</p>
+    <div class="font-headline text-headline-md">{{ p.amount|taka }}</div></div>
+  {% for outcome, bn, en, cls in [('success','সফল ধরে নিন','Simulate success','bg-light-primary text-light-on-primary'),('fail','ব্যর্থ ধরে নিন','Simulate failure','border border-light-error text-light-error'),('cancel','বাতিল','Cancel','border border-light-outline-variant')] %}
+  <form method="post" action="{{ url_for('payments.sandbox_result', pid=p.id, outcome=outcome) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="w-full min-h-[52px] rounded-md font-label text-label-lg {{ cls }}">{{ tr(bn, en) }}</button></form>{% endfor %}
+</div>{% endblock %}

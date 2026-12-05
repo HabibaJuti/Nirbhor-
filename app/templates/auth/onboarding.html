@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% from 'macros.html' import field with context %}{% block title %}{{ tr('শুরু করা যাক', "Let's begin") }}{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto px-4 py-10 flex flex-col gap-5">
+{% if step == 'name' %}
+<form method="post" class="bg-light-surface rounded-xl border border-light-outline-variant p-6 flex flex-col gap-5">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="step" value="name">
+  <div class="rounded-md bg-light-tertiary-container p-3 text-body-md flex gap-2"><span class="material-symbols-outlined text-voice-active">graphic_eq</span>{{ tr('“আপনার নাম কী?”', '"What is your name?"') }}</div>
+  {{ field('name','আপনার নাম','Your name','text','',voice='name',prompt_bn='আপনার নাম কী?',prompt_en='What is your name?',maxlength=80,autocomplete='name') }}
+  <button class="min-h-[52px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">{{ t('btn_next') }}</button>
+</form>
+{% else %}
+<form method="post" class="flex flex-col gap-4">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="step" value="role">
+  <div class="rounded-md bg-light-tertiary-container p-3 text-body-md flex gap-2"><span class="material-symbols-outlined text-voice-active">graphic_eq</span>{{ tr('“আপনি কী করতে চান?”', '"What would you like to do?"') }}</div>
+  <button name="role" value="worker" class="bg-light-surface rounded-xl border-2 border-light-primary p-6 flex items-center gap-4 text-left min-h-[88px] hover:bg-soft-green-bg">
+    <span class="w-14 h-14 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[30px]">work</span></span>
+    <span class="font-headline text-title-lg">{{ tr('আমি কাজ খুঁজছি।', "I'm looking for work.") }}</span></button>
+  <button name="role" value="customer" class="bg-light-surface rounded-xl border-2 border-light-outline-variant p-6 flex items-center gap-4 text-left min-h-[88px] hover:bg-soft-green-bg">
+    <span class="w-14 h-14 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined text-[30px]">person_search</span></span>
+    <span class="font-headline text-title-lg">{{ tr('আমি কর্মী নিয়োগ করতে চাই।', 'I want to hire a worker.') }}</span></button>
+</form>
+{% endif %}</div>{% endblock %}

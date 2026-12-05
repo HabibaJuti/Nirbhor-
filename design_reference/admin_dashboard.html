@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="bn"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>অ্যাডমিন প্যানেল — নির্ভর (Nirbhor)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'voice-active': '#1D6FA5',
+        'voice-pulse': '#E7F2FF',
+        'soft-green-bg': '#E6F4EC',
+        'light-primary': '#006037',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B7A4B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#54615B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E6DE',
+        'light-on-secondary-container': '#121E19',
+        'light-tertiary': '#005787',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E7F2FF',
+        'light-on-tertiary-container': '#001D32',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF9',
+        'light-on-background': '#111C2D',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E6ECE9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F7F5',
+        'light-surface-container': '#EBF2EE',
+        'light-surface-container-high': '#E2ECE7',
+        'light-surface-container-highest': '#D8E6DE',
+        'light-on-surface': '#111C2D',
+        'light-surface-variant': '#DAE5DA',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A70',
+        'light-outline-variant': '#BEC9BE',
+        'light-inverse-surface': '#263143',
+        'light-inverse-on-surface': '#ECF1FF',
+        'light-inverse-primary': '#80D9A1',
+        'dark-primary': '#80D9A1',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B7A4B',
+        'dark-on-primary-container': '#ACFFC8',
+        'dark-secondary': '#BCCAC2',
+        'dark-on-secondary': '#27332E',
+        'dark-secondary-container': '#3D4A44',
+        'dark-on-secondary-container': '#E6F4EC',
+        'dark-tertiary': '#94CCFF',
+        'dark-on-tertiary': '#003352',
+        'dark-tertiary-container': '#1F70A6',
+        'dark-on-tertiary-container': '#E0EEFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#081425',
+        'dark-on-background': '#D8E3FB',
+        'dark-surface': '#0F1B2D',
+        'dark-surface-dim': '#081425',
+        'dark-surface-bright': '#2F3A4C',
+        'dark-surface-container-lowest': '#040E1F',
+        'dark-surface-container-low': '#111C2D',
+        'dark-surface-container': '#152031',
+        'dark-surface-container-high': '#1F2A3C',
+        'dark-surface-container-highest': '#2A3548',
+        'dark-on-surface': '#D8E3FB',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BEC9BE',
+        'dark-outline': '#88948A',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#D8E3FB',
+        'dark-inverse-on-surface': '#263143',
+        'dark-inverse-primary': '#006D3F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Instrument Sans', 'Hind Siliguri', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    
+    <!-- Persistent Desktop Sidebar -->
+    <aside class="hidden md:flex w-[260px] shrink-0 bg-light-surface border-r border-light-outline-variant flex-col justify-between p-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-2.5 px-2 pt-1">
+          <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">admin_panel_settings</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface" data-bn="নির্ভর অ্যাডমিন" data-en="Nirbhor Admin">নির্ভর অ্যাডমিন</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-bn="পরিচালনা প্যানেল" data-en="Operations Console">পরিচালনা প্যানেল</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-1">
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-soft-green-bg text-light-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span data-bn="ড্যাশবোর্ড ওভারভিউ" data-en="Overview">ড্যাশবোর্ড ওভারভিউ</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]">badge</span>
+            <span data-bn="NID যাচাইকরণ" data-en="NID Verification">NID যাচাইকরণ</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]">groups</span>
+            <span data-bn="কর্মী ব্যবস্থাপনা" data-en="Workers">কর্মী ব্যবস্থাপনা</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]">person_search</span>
+            <span data-bn="গ্রাহক ব্যবস্থাপনা" data-en="Customers">গ্রাহক ব্যবস্থাপনা</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+            <span data-bn="বুকিং ও সময়কাল" data-en="Bookings &amp; Durations">বুকিং ও সময়কাল</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]">payments</span>
+            <span data-bn="পেমেন্ট (bKash / Nagad)" data-en="Payments">পেমেন্ট (bKash / Nagad)</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-error hover:bg-light-error-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[20px]">sos</span>
+            <span data-bn="জরুরি SOS রিপোর্ট" data-en="Emergency SOS">জরুরি SOS রিপোর্ট</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-light-outline-variant flex items-center justify-between px-2">
+        <span class="font-body text-body-sm text-light-on-surface-variant">v1.0 • Dhaka</span>
+        <button type="button" onclick="toggleLang()" id="lang-btn" class="px-3 py-1 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm">EN</button>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <main class="flex-1 p-8 flex flex-col gap-6">
+      <header class="flex items-center justify-between">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-bn="অ্যাডমিন ওভারভিউ" data-en="Admin Overview">অ্যাডমিন ওভারভিউ</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-bn="কর্মী, গ্রাহক, NID যাচাইকরণ এবং লেনদেনের সারসংক্ষেপ" data-en="Summary of workers, customers, NID verifications, and transactions">কর্মী, গ্রাহক, NID যাচাইকরণ এবং লেনদেনের সারসংক্ষেপ</p>
+        </div>
+      </header>
+
+      <!-- KPI Metrics Grid -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-light-surface rounded-lg border border-light-outline-variant p-4 flex flex-col gap-1">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-bn="মোট কর্মী (যাচাইকৃত)" data-en="Total Workers (Verified)">মোট কর্মী (যাচাইকৃত)</span>
+          <span class="font-headline text-headline-md text-light-on-surface tabular-nums">১,২৪০ <span class="text-body-sm text-light-primary">(৯৮৫)</span></span>
+        </div>
+        <div class="bg-light-surface rounded-lg border border-light-outline-variant p-4 flex flex-col gap-1">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-bn="অপেক্ষমাণ NID যাচাই" data-en="Pending NID Verifications">অপেক্ষমাণ NID যাচাই</span>
+          <span class="font-headline text-headline-md text-on-warning-container tabular-nums">৪২</span>
+        </div>
+        <div class="bg-light-surface rounded-lg border border-light-outline-variant p-4 flex flex-col gap-1">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-bn="সক্রিয় বুকিং" data-en="Active Bookings">সক্রিয় বুকিং</span>
+          <span class="font-headline text-headline-md text-light-primary tabular-nums">১৮৬</span>
+        </div>
+        <div class="bg-light-surface rounded-lg border border-light-outline-variant p-4 flex flex-col gap-1">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-bn="মোট লেনদেন" data-en="Total Transactions">মোট লেনদেন</span>
+          <span class="font-headline text-headline-md text-light-on-surface tabular-nums">৳ ১২,৪৫,০০০</span>
+        </div>
+      </section>
+
+      <!-- Two-Column Management Panels -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- NID Verification Queue Table -->
+        <section class="lg:col-span-2 bg-light-surface rounded-lg border border-light-outline-variant p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-bn="NID যাচাইকরণ তালিকা" data-en="NID Verification Queue">NID যাচাইকরণ তালিকা</h2>
+            <a href="#" class="font-label text-label-md text-light-primary hover:underline" data-bn="সব দেখুন" data-en="View all">সব দেখুন</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant text-body-sm text-light-on-surface-variant">
+                  <th class="py-2.5 pr-4 font-label" data-bn="নাম" data-en="Name">নাম</th>
+                  <th class="py-2.5 pr-4 font-label" data-bn="এলাকা" data-en="Location">এলাকা</th>
+                  <th class="py-2.5 pr-4 font-label" data-bn="অবস্থা" data-en="Status">অবস্থা</th>
+                  <th class="py-2.5 font-label text-right" data-bn="পদক্ষেপ" data-en="Action">পদক্ষেপ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant text-body-md">
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-light-on-surface">মনিরা খাতুন</td>
+                  <td class="py-3 pr-4 text-light-on-surface-variant">মিরপুর ১০, ঢাকা</td>
+                  <td class="py-3 pr-4">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-bn="যাচাই চলছে" data-en="Verifying">যাচাই চলছে</span>
+                  </td>
+                  <td class="py-3 text-right">
+                    <button type="button" class="px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-bn="পর্যালোচনা" data-en="Review">পর্যালোচনা</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-light-on-surface">হালিমা বেগম</td>
+                  <td class="py-3 pr-4 text-light-on-surface-variant">উত্তরা সেক্টর ৭</td>
+                  <td class="py-3 pr-4">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-bn="ম্যানুয়াল যাচাই প্রয়োজন" data-en="Manual Review">ম্যানুয়াল যাচাই প্রয়োজন</span>
+                  </td>
+                  <td class="py-3 text-right">
+                    <button type="button" class="px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-bn="পর্যালোচনা" data-en="Review">পর্যালোচনা</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-light-on-surface">রোকসানা আক্তার</td>
+                  <td class="py-3 pr-4 text-light-on-surface-variant">বাড্ডা, ঢাকা</td>
+                  <td class="py-3 pr-4">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm" data-bn="যাচাই ব্যর্থ" data-en="Failed">যাচাই ব্যর্থ</span>
+                  </td>
+                  <td class="py-3 text-right">
+                    <button type="button" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm" data-bn="বিবরণ" data-en="Details">বিবরণ</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Service Category & Booking Duration Configuration -->
+        <section class="bg-light-surface rounded-lg border border-light-outline-variant p-5 flex flex-col gap-4">
+          <h2 class="font-headline text-title-lg text-light-on-surface" data-bn="সেবার ধরন ও সময়কাল" data-en="Categories &amp; Durations">সেবার ধরন ও সময়কাল</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-bn="প্রতিটি সেবা ঘণ্টা, দৈনিক ও মাসিক বুকিং সমর্থন করে।" data-en="Every category supports Hourly, Daily, and Monthly bookings.">প্রতিটি সেবা ঘণ্টা, দৈনিক ও মাসিক বুকিং সমর্থন করে।</p>
+          <div class="flex flex-col gap-2.5">
+            <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface" data-bn="ঘর পরিষ্কার" data-en="House Cleaning">ঘর পরিষ্কার</span>
+              <span class="font-body text-body-sm text-light-primary">ঘণ্টা • দৈনিক • মাসিক</span>
+            </div>
+            <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface" data-bn="রান্না ও সহায়তা" data-en="Cooking">রান্না ও সহায়তা</span>
+              <span class="font-body text-body-sm text-light-primary">ঘণ্টা • দৈনিক • মাসিক</span>
+            </div>
+            <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface" data-bn="রোগী ও বয়স্ক সেবা" data-en="Caregiving">রোগী ও বয়স্ক সেবা</span>
+              <span class="font-body text-body-sm text-light-primary">ঘণ্টা • দৈনিক • মাসিক</span>
+            </div>
+            <div class="p-3 rounded-md bg-soft-green-bg border border-light-primary flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface" data-bn="শিশু যত্ন (Baby Care)" data-en="Baby Care">শিশু যত্ন (Baby Care)</span>
+              <span class="font-body text-body-sm text-light-primary">ঘণ্টা • দৈনিক • মাসিক</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let lang = 'bn';
+    function toggleLang() {
+      lang = lang === 'bn' ? 'en' : 'bn';
+      document.getElementById('lang-btn').textContent = lang === 'bn' ? 'EN' : 'বাংলা';
+      document.querySelectorAll('[data-bn]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    }
+  </script>
+
+
+</body></html>

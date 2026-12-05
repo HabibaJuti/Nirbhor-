@@ -1,0 +1,77 @@
+{# Shared UI pieces. Import with:  {% from 'macros.html' import field, mic, loc_fields, badge with context %} #}
+{% macro mic(kind, target, prompt_bn, prompt_en, label_bn='', label_en='') %}
+<button type="button" data-voice="{{ kind }}" data-target="{{ target }}" data-prompt="{{ tr(prompt_bn, prompt_en) }}"
+  aria-label="{{ tr(label_bn or 'ভয়েস ইনপুট', label_en or 'Voice input') }}"
+  class="w-12 h-12 shrink-0 rounded-full bg-light-tertiary-container text-light-tertiary flex items-center justify-center hover:bg-voice-pulse">
+  <span class="material-symbols-outlined text-[24px]">mic</span></button>
+{% endmacro %}
+
+{% macro field(name, label_bn, label_en, type='text', value='', voice=None, prompt_bn='', prompt_en='', required=True, placeholder='', maxlength=None, inputmode=None, mono=False, autocomplete='off', hint='') %}
+<div class="flex flex-col gap-1.5">
+  <label for="{{ name }}" class="font-label text-label-md text-light-on-surface">{{ tr(label_bn, label_en) }}</label>
+  <div class="flex items-center gap-2">
+    <input id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ value or '' }}" {% if required %}required{% endif %}
+      {% if maxlength %}maxlength="{{ maxlength }}"{% endif %} {% if inputmode %}inputmode="{{ inputmode }}"{% endif %}
+      placeholder="{{ placeholder }}" autocomplete="{{ autocomplete }}"
+      class="flex-1 min-w-0 min-h-[48px] px-4 py-3 rounded-md bg-light-surface border border-light-outline-variant {{ 'font-mono text-mono-md' if mono else 'text-body-lg' }} focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+    {% if voice %}{{ mic(voice, '#' ~ name, prompt_bn, prompt_en) }}{% endif %}
+  </div>
+  {% if hint %}<p class="text-body-sm text-light-on-surface-variant">{{ hint }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{# Dependent Division > District > Upazila dropdowns + area + address. `obj` may hold saved values. #}
+{% macro loc_fields(obj=None, with_gps=False) %}
+<div data-loc-group class="flex flex-col gap-4"
+     data-sel-division="{{ obj.division_id if obj and obj.division_id else '' }}"
+     data-sel-district="{{ obj.district_id if obj and obj.district_id else '' }}"
+     data-sel-upazila="{{ obj.upazila_id if obj and obj.upazila_id else '' }}">
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    {% for k, bn, en in [('division','বিভাগ','Division'),('district','জেলা','District'),('upazila','উপজেলা','Upazila')] %}
+    <div class="flex flex-col gap-1.5">
+      <label class="font-label text-label-md" for="{{ k }}_id">{{ tr(bn, en) }}</label>
+      <select id="{{ k }}_id" name="{{ k }}_id" data-loc="{{ k }}" required
+        class="min-h-[48px] px-3 rounded-md bg-light-surface border border-light-outline-variant text-body-lg focus:border-light-primary outline-none">
+        <option value="">{{ t('lbl_select') }}</option></select>
+    </div>{% endfor %}
+  </div>
+  <div><button type="button" data-voice="location" data-prompt="{{ tr('আপনার জেলা বা উপজেলার নাম বলুন।', 'Say your district or upazila name.') }}" class="min-h-[44px] px-4 rounded-full bg-light-tertiary-container text-light-tertiary font-label text-label-md flex items-center gap-2"><span class="material-symbols-outlined text-[20px]">mic</span>{{ tr('বলে জেলা/উপজেলা বাছুন', 'Pick district/upazila by voice') }}</button></div>
+  <div class="flex flex-col gap-1.5">
+    <label class="font-label text-label-md" for="area">{{ t('lbl_area') }}</label>
+    <div class="flex items-center gap-2">
+      <input id="area" name="area" required maxlength="120" value="{{ obj.area if obj and obj.area else '' }}" placeholder="{{ tr('যেমন: আশুলিয়া', 'e.g. Ashulia') }}"
+        class="flex-1 min-w-0 min-h-[48px] px-4 py-3 rounded-md bg-light-surface border border-light-outline-variant text-body-lg focus:border-light-primary outline-none">
+      {{ mic('area', '#area', 'আপনার এলাকা বা গ্রামের নাম বলুন।', 'Say your area or village name.') }}
+    </div>
+  </div>
+  <div class="flex flex-col gap-1.5">
+    <label class="font-label text-label-md" for="address">{{ t('lbl_address') }}</label>
+    <div class="flex items-start gap-2">
+      <textarea id="address" name="address" required minlength="5" maxlength="300" rows="2" placeholder="{{ tr('বাড়ি নম্বর, রাস্তা, ল্যান্ডমার্ক', 'House no., road, landmark') }}"
+        class="flex-1 min-w-0 px-4 py-3 rounded-md bg-light-surface border border-light-outline-variant text-body-lg focus:border-light-primary outline-none">{{ obj.address if obj and obj.address else '' }}</textarea>
+      {{ mic('address', '#address', 'আপনার বিস্তারিত ঠিকানা বলুন।', 'Say your detailed address.') }}
+    </div>
+  </div>
+  {% if with_gps %}
+  <div class="rounded-md bg-soft-green-bg border border-light-outline-variant p-4 flex flex-col gap-2">
+    <p class="text-body-md">{{ tr('ঐচ্ছিক: আপনি চাইলে আপনার GPS লোকেশন শেয়ার করতে পারেন। বাধ্যতামূলক নয়।', 'Optional: you may share your GPS location. It is not required.') }}</p>
+    <input type="hidden" name="gps_lat" id="gps_lat" value="{{ obj.gps_lat if obj and obj.gps_lat else '' }}"><input type="hidden" name="gps_lng" id="gps_lng" value="{{ obj.gps_lng if obj and obj.gps_lng else '' }}">
+    <button type="button" id="gps-btn" class="self-start min-h-[44px] px-4 rounded-md border border-light-primary text-light-primary font-label text-label-lg flex items-center gap-2"><span class="material-symbols-outlined">my_location</span>{{ tr('আমার লোকেশন শেয়ার করুন', 'Share my location') }}</button>
+    <p id="gps-msg" class="text-body-sm text-light-on-surface-variant"></p>
+  </div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro badge(status) %}
+{% set cls = {'pending':'bg-warning-container text-on-warning-container','accepted':'bg-light-tertiary-container text-light-on-tertiary-container','in_progress':'bg-voice-pulse text-voice-active','completed':'bg-success-container text-on-success-container','approved':'bg-success-container text-on-success-container','success':'bg-success-container text-on-success-container','rejected':'bg-light-error-container text-light-on-error-container','cancelled':'bg-light-surface-container-high text-light-on-surface-variant','failed':'bg-light-error-container text-light-on-error-container','open':'bg-light-error-container text-light-on-error-container','handling':'bg-warning-container text-on-warning-container','resolved':'bg-success-container text-on-success-container','incomplete':'bg-light-surface-container-high text-light-on-surface-variant','initiated':'bg-warning-container text-on-warning-container'} %}
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm {{ cls.get(status, 'bg-light-surface-container text-light-on-surface') }}">{{ t('st_' ~ status) }}</span>
+{% endmacro %}
+
+{% macro stars(avg, n) %}
+{% if avg %}<span class="inline-flex items-center gap-1 text-label-md"><span class="material-symbols-outlined text-[18px] text-warning" style="font-variation-settings:'FILL' 1">star</span>{{ avg|bn_num }} <span class="text-light-on-surface-variant">({{ n|bn_num }})</span></span>
+{% else %}<span class="text-body-sm text-light-on-surface-variant">{{ tr('এখনও রিভিউ নেই', 'No reviews yet') }}</span>{% endif %}
+{% endmacro %}
+
+{% macro card_open(extra='') %}<div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 md:p-6 shadow-sm {{ extra }}">{% endmacro %}
+
+{% macro submit(bn, en, extra='') %}<button type="submit" class="min-h-[52px] px-6 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 {{ extra }}">{{ tr(bn, en) }}</button>{% endmacro %}

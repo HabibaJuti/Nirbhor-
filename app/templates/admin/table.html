@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}{{ title }}{% endblock %}
+{% block content %}<div class="max-w-[1280px] mx-auto px-4 md:px-6 py-6 flex flex-col gap-4"><h1 class="font-headline text-headline-md">{{ title }}</h1>
+<div class="bg-light-surface rounded-xl border border-light-outline-variant overflow-x-auto"><table class="w-full min-w-[680px] text-left text-body-md">
+<thead class="text-label-md bg-light-surface-container-low"><tr>{% for c in cols %}<th class="p-3 whitespace-nowrap">{{ c }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in rows %}<tr class="border-t border-light-outline-variant align-top">{% for cell in r %}<td class="p-3">
+ {% if cell is mapping %}<form method="post" action="{{ cell.form }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% if cell.id %}<input type="hidden" name="id" value="{{ cell.id }}">{% endif %}<button class="min-h-[40px] px-3 rounded-md border border-light-primary text-light-primary font-label text-label-md">{{ cell.label }}</button></form>{% else %}{{ cell }}{% endif %}</td>{% endfor %}</tr>
+{% else %}<tr><td colspan="{{ cols|length }}" class="p-6 text-center text-light-on-surface-variant">—</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

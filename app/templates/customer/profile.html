@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% from 'macros.html' import field, loc_fields with context %}{% block title %}{{ t('nav_profile') }}{% endblock %}
+{% block content %}<div class="max-w-2xl mx-auto px-4 md:px-6 py-6 md:py-10">
+<form method="post" class="bg-light-surface rounded-xl border border-light-outline-variant p-5 md:p-6 flex flex-col gap-5">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div><h1 class="font-headline text-headline-md">{{ tr('আপনার ঠিকানা', 'Your address') }}</h1><p class="text-body-md text-light-on-surface-variant">{{ tr('কাছের কর্মী দেখাতে এটি দরকার।', 'Used to show workers near you.') }}</p></div>
+  {{ field('name','আপনার নাম','Your name','text',current_user.name,voice='name',prompt_bn='আপনার নাম কী?',prompt_en='What is your name?',maxlength=80) }}
+  {{ loc_fields(c) }}
+  <button class="min-h-[52px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">{{ t('btn_save') }}</button>
+</form></div>{% endblock %}

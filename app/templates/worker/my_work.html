@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% from 'macros.html' import badge with context %}{% block title %}{{ t('nav_my_work') }}{% endblock %}
+{% block content %}<div class="max-w-3xl mx-auto px-4 md:px-6 py-6 flex flex-col gap-6">
+<h1 class="font-headline text-headline-md">{{ t('nav_my_work') }}</h1>
+<section class="flex flex-col gap-3"><h2 class="font-headline text-title-lg">{{ tr('আসন্ন কাজ', 'Upcoming work') }}</h2>
+{% for b in active %}<article class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col gap-3">
+  <div class="flex justify-between gap-3"><div><div class="font-headline text-title-md">{{ b.category.name(lang) }} · {{ b.duration.name(lang) }}</div><div class="text-body-md text-light-on-surface-variant">{{ b.customer.name }} · {{ b.start_at|dt }}</div><div class="text-body-md">{{ b.area }}, {{ b.address }}</div></div>{{ badge(b.status) }}</div>
+  <div class="flex items-center justify-between gap-3"><span class="font-headline text-title-md text-light-primary">{{ b.amount|taka }}</span>
+  <form method="post" action="{{ url_for('worker.booking_action', bid=b.id, action='start' if b.status == 'accepted' else 'complete') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="min-h-[48px] px-5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">{{ t('btn_start') if b.status == 'accepted' else t('btn_complete') }}</button></form></div>
+</article>{% else %}<p class="text-light-on-surface-variant">{{ tr('কোনো আসন্ন কাজ নেই।', 'No upcoming work.') }}</p>{% endfor %}</section>
+<section class="flex flex-col gap-3"><h2 class="font-headline text-title-lg">{{ tr('কাজের ইতিহাস', 'Booking history') }}</h2>
+{% for b in history %}<div class="bg-light-surface rounded-lg border border-light-outline-variant p-4 flex justify-between gap-3 items-center"><div><div class="font-label text-label-lg">{{ b.category.name(lang) }} · {{ b.duration.name(lang) }}</div><div class="text-body-sm text-light-on-surface-variant">{{ b.start_at|dt }} · {{ b.amount|taka }}</div></div>{{ badge(b.status) }}</div>{% else %}<p class="text-light-on-surface-variant">—</p>{% endfor %}</section>
+</div>{% endblock %}

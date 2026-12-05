@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="bn"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>লগইন — নির্ভর (Nirbhor)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'voice-active': '#1D6FA5',
+        'voice-pulse': '#E7F2FF',
+        'soft-green-bg': '#E6F4EC',
+        'light-primary': '#006037',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B7A4B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#54615B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E6DE',
+        'light-on-secondary-container': '#121E19',
+        'light-tertiary': '#005787',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E7F2FF',
+        'light-on-tertiary-container': '#001D32',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF9',
+        'light-on-background': '#111C2D',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E6ECE9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F7F5',
+        'light-surface-container': '#EBF2EE',
+        'light-surface-container-high': '#E2ECE7',
+        'light-surface-container-highest': '#D8E6DE',
+        'light-on-surface': '#111C2D',
+        'light-surface-variant': '#DAE5DA',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A70',
+        'light-outline-variant': '#BEC9BE',
+        'light-inverse-surface': '#263143',
+        'light-inverse-on-surface': '#ECF1FF',
+        'light-inverse-primary': '#80D9A1',
+        'dark-primary': '#80D9A1',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B7A4B',
+        'dark-on-primary-container': '#ACFFC8',
+        'dark-secondary': '#BCCAC2',
+        'dark-on-secondary': '#27332E',
+        'dark-secondary-container': '#3D4A44',
+        'dark-on-secondary-container': '#E6F4EC',
+        'dark-tertiary': '#94CCFF',
+        'dark-on-tertiary': '#003352',
+        'dark-tertiary-container': '#1F70A6',
+        'dark-on-tertiary-container': '#E0EEFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#081425',
+        'dark-on-background': '#D8E3FB',
+        'dark-surface': '#0F1B2D',
+        'dark-surface-dim': '#081425',
+        'dark-surface-bright': '#2F3A4C',
+        'dark-surface-container-lowest': '#040E1F',
+        'dark-surface-container-low': '#111C2D',
+        'dark-surface-container': '#152031',
+        'dark-surface-container-high': '#1F2A3C',
+        'dark-surface-container-highest': '#2A3548',
+        'dark-on-surface': '#D8E3FB',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BEC9BE',
+        'dark-outline': '#88948A',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#D8E3FB',
+        'dark-inverse-on-surface': '#263143',
+        'dark-inverse-primary': '#006D3F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Instrument Sans', 'Hind Siliguri', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-background flex flex-col justify-between px-4 py-6 gap-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+    
+    <!-- Top Bar: Logo + Language Switch -->
+    <header class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">home_health</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight" data-bn="নির্ভর" data-en="Nirbhor">নির্ভর</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant" data-bn="বিশ্বস্ত গৃহকর্মী সেবা" data-en="Trusted Home Care">বিশ্বস্ত গৃহকর্মী সেবা</span>
+        </div>
+      </div>
+
+      <!-- Language Switcher -->
+      <div class="inline-flex items-center bg-light-surface-container rounded-full p-1 border border-light-outline-variant" role="group" aria-label="Language">
+        <button type="button" id="btn-bn" onclick="setLang(&#39;bn&#39;)" class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">বাংলা</button>
+        <button type="button" id="btn-en" onclick="setLang(&#39;en&#39;)" class="px-3 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change">English</button>
+      </div>
+    </header>
+
+    <!-- Main Auth Card -->
+    <main class="flex flex-col gap-5">
+      <section class="bg-soft-green-bg rounded-lg p-5 border border-light-outline-variant flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-light-surface text-light-primary flex items-center justify-center shrink-0 shadow-sm">
+          <span class="material-symbols-outlined text-[26px]">record_voice_over</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface text-balance" data-bn="স্বাগতম! সহজেই লগইন করুন" data-en="Welcome! Sign in easily">স্বাগতম! সহজেই লগইন করুন</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-bn="লিখে অথবা মাইক্রোফোনে বলে নম্বর ও পিন দিন।" data-en="Type or tap the microphone to speak your number and PIN.">লিখে অথবা মাইক্রোফোনে বলে নম্বর ও পিন দিন।</p>
+        </div>
+      </section>
+
+      <!-- Voice Status Banner (Interactive) -->
+      <div id="voice-banner" class="hidden rounded-md bg-light-tertiary-container border border-light-tertiary px-4 py-3 flex items-center gap-3">
+        <span class="w-9 h-9 rounded-full bg-voice-active text-light-on-tertiary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">graphic_eq</span>
+        </span>
+        <div class="flex flex-col">
+          <span id="voice-state-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary">শুনছি... (Listening)</span>
+          <span id="voice-prompt-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-tertiary-container">“আপনার মোবাইল নম্বরটি বলুন।”</span>
+        </div>
+      </div>
+
+      <!-- Login Form -->
+      <form class="bg-light-surface rounded-lg border border-light-outline-variant p-5 shadow-sm flex flex-col gap-5" onsubmit="event.preventDefault();">
+        
+        <!-- Phone Number + Mic -->
+        <div class="flex flex-col gap-1.5">
+          <label for="phone-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface" data-bn="মোবাইল নম্বর" data-en="Mobile Number">মোবাইল নম্বর</label>
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1 flex items-center">
+              <span aria-hidden="true" class="absolute left-3.5 text-light-on-surface-variant flex items-center">
+                <span class="material-symbols-outlined text-[20px]">call</span>
+              </span>
+              <input id="phone-input" type="tel" inputmode="numeric" placeholder="০১৭১২-৩৪৫৬৭৮" class="w-full min-h-[48px] pl-11 pr-3 py-3 rounded-md bg-light-surface border border-light-outline-variant font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-soft-green-bg outline-none">
+            </div>
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="simulateVoice(&#39;phone&#39;)" aria-label="মোবাইল নম্বর বলুন" class="inline-flex items-center justify-center w-12 h-12 shrink-0 rounded-full bg-light-tertiary-container text-light-tertiary hover:bg-voice-pulse focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-tertiary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[24px]">mic</span>
+            </button>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant" data-bn="মাইক্রোফোনে চাপ দিয়ে নম্বর বলুন" data-en="Tap the mic to speak your phone number">মাইক্রোফোনে চাপ দিয়ে নম্বর বলুন</span>
+        </div>
+
+        <!-- 4-Digit PIN + Mic -->
+        <div class="flex flex-col gap-1.5">
+          <label for="pin-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface" data-bn="৪ সংখ্যার পিন (PIN)" data-en="4-Digit PIN">৪ সংখ্যার পিন (PIN)</label>
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1 flex items-center">
+              <span aria-hidden="true" class="absolute left-3.5 text-light-on-surface-variant flex items-center">
+                <span class="material-symbols-outlined text-[20px]">lock</span>
+              </span>
+              <input id="pin-input" type="password" maxlength="4" inputmode="numeric" autocomplete="current-password" placeholder="••••" class="w-full min-h-[48px] pl-11 pr-3 py-3 rounded-md bg-light-surface border border-light-outline-variant font-mono text-mono-md text-light-on-surface tracking-widest placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-soft-green-bg outline-none">
+            </div>
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="simulateVoice(&#39;pin&#39;)" aria-label="পিন নম্বর বলুন" class="inline-flex items-center justify-center w-12 h-12 shrink-0 rounded-full bg-light-tertiary-container text-light-tertiary hover:bg-voice-pulse focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-tertiary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[24px]">mic</span>
+            </button>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant" data-bn="নিরাপত্তার জন্য পিন সবসময় গোপন থাকবে" data-en="Your PIN is always masked for safety">নিরাপত্তার জন্য পিন সবসময় গোপন থাকবে</span>
+        </div>
+
+        <!-- Primary Login Button -->
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change shadow-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg" data-bn="লগইন করুন" data-en="Log In">লগইন করুন</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3">
+          <div class="h-px flex-1 bg-light-outline-variant"></div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant" data-bn="অথবা" data-en="OR">অথবা</span>
+          <div class="h-px flex-1 bg-light-outline-variant"></div>
+        </div>
+
+        <!-- Register Option -->
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-container-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg" data-bn="নতুন অ্যাকাউন্ট খুলুন" data-en="Create New Account">নতুন অ্যাকাউন্ট খুলুন</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- Footer Help Link -->
+    <footer class="flex items-center justify-center gap-2 py-2">
+      <span class="material-symbols-outlined text-[18px] text-light-tertiary">help</span>
+      <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary hover:underline" data-bn="ভয়েস ব্যবহারের নিয়ম জানুন" data-en="How to use voice login">ভয়েস ব্যবহারের নিয়ম জানুন</a>
+    </footer>
+  </div>
+
+  <script>
+    let currentLang = 'bn';
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const bnBtn = document.getElementById('btn-bn');
+      const enBtn = document.getElementById('btn-en');
+      if (lang === 'bn') {
+        bnBtn.className = 'px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+        enBtn.className = 'px-3 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change';
+      } else {
+        enBtn.className = 'px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+        bnBtn.className = 'px-3 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change';
+      }
+      document.querySelectorAll('[data-bn]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    }
+
+    function simulateVoice(field) {
+      const banner = document.getElementById('voice-banner');
+      const stateLabel = document.getElementById('voice-state-label');
+      const promptText = document.getElementById('voice-prompt-text');
+      banner.classList.remove('hidden');
+
+      if (field === 'phone') {
+        stateLabel.textContent = currentLang === 'bn' ? 'শুনছি... (Listening)' : 'Listening...';
+        promptText.textContent = currentLang === 'bn' ? '“আপনার মোবাইল নম্বরটি বলুন।”' : '“Please say your mobile number.”';
+        setTimeout(() => {
+          document.getElementById('phone-input').value = '01712-345678';
+          stateLabel.textContent = currentLang === 'bn' ? 'শনাক্ত হয়েছে (Recognized)' : 'Recognized';
+          promptText.textContent = currentLang === 'bn' ? 'নম্বরটি বক্সে বসানো হয়েছে।' : 'Phone number filled into field.';
+        }, 900);
+      } else {
+        stateLabel.textContent = currentLang === 'bn' ? 'শুনছি... (Listening)' : 'Listening...';
+        promptText.textContent = currentLang === 'bn' ? '“এবার আপনার চার সংখ্যার পিন বলুন।”' : '“Now say your 4-digit PIN.”';
+        setTimeout(() => {
+          document.getElementById('pin-input').value = '4829';
+          stateLabel.textContent = currentLang === 'bn' ? 'নিরাপদভাবে যুক্ত হয়েছে' : 'PIN Filled Securely';
+          promptText.textContent = currentLang === 'bn' ? 'পিন গোপনভাবে সেট করা হয়েছে।' : 'Your 4-digit PIN has been securely entered.';
+        }, 900);
+      }
+    }
+  </script>
+
+
+</body></html>

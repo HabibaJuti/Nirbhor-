@@ -1,0 +1,13 @@
+{% extends 'worker/reg_base.html' %}{% from 'macros.html' import field with context %}
+{% block step_title %}{{ tr('সেবা ও রেট', 'Services & rates') }}{% endblock %}
+{% block step_body %}
+<p class="text-body-md text-light-on-surface-variant">{{ tr('যে সেবা ও সময়ের ধরনে কাজ করবেন তার টাকা লিখুন (৳)। ফাঁকা রাখলে ওই অপশন দেখানো হবে না।', 'Enter your price (৳) for each service and duration you offer. Leave blank to not offer it.') }}</p>
+<div class="overflow-x-auto"><table class="w-full text-left min-w-[480px]">
+  <thead><tr class="text-label-md text-light-on-surface-variant"><th class="py-2 pr-3">{{ t('lbl_category') }}</th>{% for d in durs %}<th class="py-2 px-1">{{ d.name(lang) }}<div class="font-normal text-body-sm">৳ / {{ d.unit_bn if lang=='bn' else d.unit_en[:-1] }}</div></th>{% endfor %}</tr></thead>
+  <tbody>{% for c in cats %}<tr class="border-t border-light-outline-variant"><td class="py-3 pr-3 font-label text-label-lg"><span class="material-symbols-outlined text-light-primary align-middle mr-1">{{ c.icon }}</span>{{ c.name(lang) }}</td>
+    {% for d in durs %}<td class="py-2 px-1"><input name="rate_{{ c.id }}_{{ d.id }}" inputmode="numeric" pattern="[0-9]*" value="{{ rates.get((c.id, d.id), '') }}" aria-label="{{ c.name(lang) }} {{ d.name(lang) }}" class="w-full min-w-[84px] min-h-[44px] px-3 rounded-md border border-light-outline-variant font-mono"></td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<div class="grid sm:grid-cols-2 gap-4">{{ field('experience','অভিজ্ঞতা (বছর)','Experience (years)','number',w.experience_years or 0,required=False,inputmode='numeric') }}</div>
+<div class="flex flex-col gap-1.5"><label class="font-label text-label-md" for="bio">{{ tr('নিজের সম্পর্কে (ঐচ্ছিক)', 'About you (optional)') }}</label>
+  <div class="flex gap-2 items-start"><textarea id="bio" name="bio" rows="3" maxlength="500" class="flex-1 px-4 py-3 rounded-md border border-light-outline-variant">{{ w.bio or '' }}</textarea>
+  <button type="button" data-voice="address" data-target="#bio" data-prompt="{{ tr('নিজের সম্পর্কে বলুন।', 'Tell us about yourself.') }}" class="w-12 h-12 shrink-0 rounded-full bg-light-tertiary-container text-light-tertiary flex items-center justify-center"><span class="material-symbols-outlined">mic</span></button></div></div>
+{% endblock %}

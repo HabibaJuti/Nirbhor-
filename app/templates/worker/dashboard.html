@@ -1,0 +1,26 @@
+{% extends 'base.html' %}{% from 'macros.html' import badge, stars, mic with context %}{% block title %}{{ t('nav_home') }}{% endblock %}
+{% block content %}
+<div class="max-w-[1280px] mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-6">
+  <div class="flex items-center justify-between gap-3">
+    <div><h1 class="font-headline text-headline-md">{{ tr('স্বাগতম,', 'Welcome,') }} {{ current_user.name }}</h1><div class="mt-1">{{ stars(avg, n_reviews) }}</div></div>
+    <div class="flex items-center gap-2"><span class="hidden sm:inline text-label-md text-light-on-surface-variant">{{ tr('ভয়েস কমান্ড', 'Voice command') }}</span>{{ mic('command', '', 'আপনি কী করতে চান?', 'What would you like to do?') }}</div>
+  </div>
+  {% if w.verification_status != 'approved' %}
+  <div class="rounded-xl border p-5 flex flex-col sm:flex-row sm:items-center gap-3 {{ 'bg-warning-container border-warning' if w.verification_status in ('pending','incomplete') else 'bg-light-error-container border-light-error' }}">
+    <span class="material-symbols-outlined text-[28px]">{{ 'hourglass_top' if w.verification_status == 'pending' else 'assignment_late' }}</span>
+    <div class="flex-1"><div class="font-label text-label-lg">{{ badge(w.verification_status) }}</div>
+      <p class="text-body-md mt-1">{% if w.verification_status == 'pending' %}{{ tr('অ্যাডমিন আপনার তথ্য যাচাই করছেন। অনুমোদনের পর গ্রাহকরা আপনাকে দেখতে পাবেন।', 'An admin is reviewing your details. Customers will see you once approved.') }}
+      {% elif w.verification_status == 'rejected' %}{{ tr('আপনার যাচাই গৃহীত হয়নি। বিজ্ঞপ্তিতে কারণ দেখুন, তথ্য ঠিক করে আবার জমা দিন।', 'Verification was not accepted. See the notification for the reason, fix and resubmit.') }}
+      {% else %}{{ tr('আপনার নিবন্ধন সম্পূর্ণ নয়। বাকি ধাপগুলো শেষ করুন।', 'Your registration is not complete. Finish the remaining steps.') }}{% endif %}</p></div>
+    <a href="{{ url_for('worker.register') }}" class="min-h-[48px] px-5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center">{{ tr('নিবন্ধন খুলুন', 'Open registration') }}</a>
+  </div>{% endif %}
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <a href="{{ url_for('worker.jobs') }}" class="bg-soft-green-bg rounded-xl border border-light-primary p-4 md:p-5 flex items-center gap-3"><span class="w-12 h-12 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined">search</span></span><div><div class="font-headline text-title-md">{{ t('nav_find_work') }}</div><div class="text-body-sm text-light-on-surface-variant">{{ pending|bn_num }} {{ tr('টি নতুন', 'new') }}</div></div></a>
+    <a href="{{ url_for('worker.my_work') }}" class="bg-light-surface rounded-xl border border-light-outline-variant p-4 md:p-5 flex items-center gap-3"><span class="w-12 h-12 rounded-md bg-light-secondary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined">work_history</span></span><div><div class="font-headline text-title-md">{{ t('nav_my_work') }}</div><div class="text-body-sm text-light-on-surface-variant">{{ upcoming|bn_num }} {{ tr('টি আসন্ন', 'upcoming') }}</div></div></a>
+    <a href="{{ url_for('worker.earnings') }}" class="bg-light-surface rounded-xl border border-light-outline-variant p-4 md:p-5 flex items-center gap-3"><span class="w-12 h-12 rounded-md bg-light-tertiary-container text-light-tertiary flex items-center justify-center shrink-0"><span class="material-symbols-outlined">account_balance_wallet</span></span><div><div class="font-headline text-title-md">{{ t('nav_my_money') }}</div><div class="text-label-md text-light-primary">{{ earned|taka }}</div></div></a>
+    <a href="{{ url_for('worker.sos') }}" class="bg-light-error-container rounded-xl border border-light-error p-4 md:p-5 flex items-center gap-3"><span class="w-12 h-12 rounded-md bg-light-error text-light-on-error flex items-center justify-center shrink-0"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">sos</span></span><div><div class="font-headline text-title-md text-light-on-error-container">{{ t('nav_sos') }}</div></div></a>
+  </section>
+  <section class="flex flex-col gap-3"><h2 class="font-headline text-headline-sm">{{ tr('নতুন কাজের অনুরোধ', 'New job requests') }}</h2>
+    {% include 'worker/_job_cards.html' with context %}</section>
+  <div class="flex flex-wrap gap-3 text-body-md"><a class="text-light-primary" href="{{ url_for('worker.register', step=1) }}">{{ t('nav_profile') }}</a> · <a class="text-light-primary" href="{{ url_for('main.help_page') }}">{{ t('nav_help') }}</a></div>
+</div>{% endblock %}

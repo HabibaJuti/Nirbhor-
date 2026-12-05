@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% from 'macros.html' import badge with context %}{% block title %}{{ t('nav_sos') }}{% endblock %}
+{% block content %}<div class="max-w-xl mx-auto px-4 md:px-6 py-6 flex flex-col gap-5">
+  <div class="rounded-xl bg-light-error-container border border-light-error p-6 flex flex-col items-center gap-3 text-center">
+    <span class="w-20 h-20 rounded-full bg-light-error text-light-on-error flex items-center justify-center"><span class="material-symbols-outlined text-[44px]" style="font-variation-settings:'FILL' 1">sos</span></span>
+    <h1 class="font-headline text-headline-md text-light-on-error-container">{{ t('nav_sos') }}</h1>
+    <p class="text-body-lg text-light-on-error-container">{{ tr('আপনি কি বিপদে আছেন? নিশ্চিত করলে আপনার তথ্য ও (অনুমতি দিলে) লোকেশন নির্ভর অ্যাডমিন টিমের কাছে যাবে।', 'Are you in danger? If you confirm, your details and (with permission) location go to the Nirbhor admin team.') }}</p></div>
+  <form id="sos-form" method="post" action="{{ url_for('worker.sos_send') }}" class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col gap-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="lat"><input type="hidden" name="lng">
+    <textarea name="note" rows="2" maxlength="300" placeholder="{{ tr('কী হয়েছে? (ঐচ্ছিক)', 'What happened? (optional)') }}" class="px-4 py-3 rounded-md border border-light-outline-variant"></textarea>
+    <label class="flex items-start gap-3 text-body-lg"><input type="checkbox" name="confirm" value="yes" required class="mt-1 w-6 h-6"> {{ tr('হ্যাঁ, আমি জরুরি সাহায্য চাই।', 'Yes, I need emergency help.') }}</label>
+    <button class="min-h-[56px] rounded-md bg-light-error text-light-on-error font-label text-label-lg">{{ tr('জরুরি অনুরোধ পাঠান', 'Send emergency request') }}</button>
+    <p class="text-body-sm text-light-on-surface-variant">{{ tr('লোকেশন পাঠাতে ব্রাউজার অনুমতি চাইতে পারে। না দিলেও অনুরোধ যাবে।', 'Your browser may ask for location permission. The request is sent even if you decline.') }}</p>
+  </form>
+  {% if last %}<div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col gap-1"><div class="font-label text-label-lg">{{ tr('সর্বশেষ অনুরোধ', 'Latest request') }} {{ badge(last.status) }}{% if last.is_test %} <span class="px-2 py-0.5 rounded bg-warning-container text-on-warning-container text-label-sm">{{ tr('পরীক্ষামূলক', 'TEST') }}</span>{% endif %}</div><div class="text-body-md text-light-on-surface-variant">{{ last.created_at|dt }}</div></div>{% endif %}
+  <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col gap-3">
+    <h2 class="font-headline text-title-lg">{{ tr('সরাসরি ফোন করুন', 'Call directly') }}</h2>
+    <a href="tel:999" class="min-h-[52px] rounded-md border border-light-error text-light-error font-label text-label-lg flex items-center justify-center gap-2"><span class="material-symbols-outlined">call</span>999 — {{ tr('জাতীয় জরুরি সেবা', 'National Emergency Service') }}</a>
+    <a href="tel:109" class="min-h-[52px] rounded-md border border-light-outline-variant font-label text-label-lg flex items-center justify-center gap-2"><span class="material-symbols-outlined">call</span>109 — {{ tr('নারী ও শিশু নির্যাতন প্রতিরোধ হেল্পলাইন', 'Violence against women & children helpline') }}</a>
+    {% if contact %}<a href="tel:{{ contact }}" class="min-h-[52px] rounded-md border border-light-outline-variant font-label text-label-lg flex items-center justify-center gap-2"><span class="material-symbols-outlined">call</span>{{ contact|bn_num }} — {{ tr('নির্ভর জরুরি যোগাযোগ', 'Nirbhor emergency contact') }}</a>{% endif %}
+    <p class="text-body-sm text-light-on-surface-variant">{{ tr('গুরুত্বপূর্ণ: নির্ভর স্বয়ংক্রিয়ভাবে পুলিশ বা অন্য সংস্থাকে জানায় না। তাৎক্ষণিক বিপদে সরাসরি ফোন করুন।', 'Important: Nirbhor does not automatically alert police or other agencies. In immediate danger, call directly.') }}</p>
+  </div>
+</div>{% endblock %}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="theme-color" content="#006037">
+  <title>{% block title %}{{ tr('বিশ্বস্ত গৃহকর্মী সেবা', 'Trusted household help') }}{% endblock %} — {{ tr('নির্ভর', 'Nirbhor') }}</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="{{ url_for('static', filename='img/icon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&family=Hind+Siliguri:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <style>
+    .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;font-family:'Material Symbols Outlined'}
+    body{font-family:'Instrument Sans','Hind Siliguri',sans-serif}
+    html[lang=bn] body{font-family:'Hind Siliguri','Instrument Sans',sans-serif}
+    @keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(29,111,165,.5)}100%{box-shadow:0 0 0 14px rgba(29,111,165,0)}}
+    .listening{animation:pulse-ring 1.1s infinite;background:#1D6FA5!important;color:#fff!important}
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body class="bg-light-background text-light-on-background min-h-screen flex flex-col pb-[env(safe-area-inset-bottom)]">
+{% set role = current_user.role if current_user else None %}
+<header class="bg-light-surface border-b border-light-outline-variant sticky top-0 z-30 pt-[env(safe-area-inset-top)]">
+  <div class="max-w-[1280px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-6 min-w-0">
+      <a href="/" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1">home_health</span></div>
+        <span class="font-headline text-title-lg text-light-on-surface">{{ tr('নির্ভর', 'Nirbhor') }}</span>
+      </a>
+      {% if role in ('worker','customer') %}
+      <nav class="hidden md:flex items-center gap-6">
+        {% if role == 'worker' %}
+          {% for ep, key in [('worker.jobs','nav_find_work'),('worker.my_work','nav_my_work'),('worker.earnings','nav_my_money'),('worker.sos','nav_sos')] %}
+          <a href="{{ url_for(ep) }}" class="font-label text-label-lg py-5 border-b-2 {{ 'text-light-primary border-light-primary' if request.endpoint == ep else 'text-light-on-surface-variant border-transparent hover:text-light-on-surface' }}">{{ t(key) }}</a>{% endfor %}
+        {% else %}
+          {% for ep, key in [('customer.search','nav_find_workers'),('customer.bookings','nav_my_bookings'),('customer.payments','nav_payments')] %}
+          <a href="{{ url_for(ep) }}" class="font-label text-label-lg py-5 border-b-2 {{ 'text-light-primary border-light-primary' if request.endpoint == ep else 'text-light-on-surface-variant border-transparent hover:text-light-on-surface' }}">{{ t(key) }}</a>{% endfor %}
+        {% endif %}
+      </nav>
+      {% endif %}
+    </div>
+    <div class="flex items-center gap-2 md:gap-3">
+      <a href="{{ url_for('main.set_lang', code='en' if lang=='bn' else 'bn') }}" class="px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm min-h-[36px] flex items-center">{{ t('lang_toggle') }}</a>
+      {% if current_user %}
+        <a href="{{ url_for('main.notifications') }}" class="relative w-10 h-10 rounded-full flex items-center justify-center hover:bg-light-surface-container" aria-label="{{ t('nav_notifications') }}">
+          <span class="material-symbols-outlined">notifications</span>
+          {% if unread %}<span class="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-light-error text-light-on-error text-[10px] flex items-center justify-center">{{ unread|bn_num }}</span>{% endif %}
+        </a>
+        <a href="{{ url_for('main.help_page') }}" class="hidden sm:flex w-10 h-10 rounded-full items-center justify-center hover:bg-light-surface-container" aria-label="{{ t('nav_help') }}"><span class="material-symbols-outlined">help</span></a>
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline font-label text-label-md max-w-[140px] truncate">{{ current_user.name or current_user.phone }}</span>
+          <a href="{{ url_for('auth.logout') }}" class="px-3 py-1.5 rounded-full border border-light-outline-variant font-label text-label-sm min-h-[36px] flex items-center">{{ t('nav_logout') }}</a>
+        </div>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}" class="hidden sm:flex px-4 py-2 rounded-md font-label text-label-lg text-light-primary">{{ t('nav_login') }}</a>
+        <a href="{{ url_for('auth.register') }}" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg min-h-[40px] flex items-center">{{ t('nav_register') }}</a>
+      {% endif %}
+    </div>
+  </div>
+  {% if role == 'admin' %}
+  <div class="border-t border-light-outline-variant overflow-x-auto"><nav class="max-w-[1280px] mx-auto px-4 md:px-6 flex gap-5 whitespace-nowrap">
+    {% for ep, bn, en in [('admin.dashboard','ড্যাশবোর্ড','Dashboard'),('admin.workers','কর্মী','Workers'),('admin.customers','গ্রাহক','Customers'),('admin.bookings','বুকিং','Bookings'),('admin.payments','লেনদেন','Payments'),('admin.sos','SOS','SOS'),('admin.complaints','অভিযোগ','Complaints'),('admin.reviews','রিভিউ','Reviews'),('admin.services','সেবা','Services'),('admin.audit_log','অডিট','Audit')] %}
+    <a href="{{ url_for(ep) }}" class="font-label text-label-md py-3 border-b-2 {{ 'text-light-primary border-light-primary' if request.endpoint == ep else 'text-light-on-surface-variant border-transparent' }}">{{ tr(bn, en) }}</a>{% endfor %}
+  </nav></div>
+  {% endif %}
+</header>
+
+{% if demo_mode %}<div class="bg-warning-container text-on-warning-container text-center text-label-sm py-1.5 px-3">{{ tr('ডেমো/স্যান্ডবক্স মোড: আসল টাকা বা জরুরি সেবায় কিছু পাঠানো হয় না।', 'DEMO / sandbox mode: no real money moves and no real emergency alert is sent.') }}</div>{% endif %}
+
+<div class="max-w-[1280px] w-full mx-auto px-4 md:px-6 pt-4 empty:hidden" id="flashes">
+  {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}
+  <div class="mb-2 rounded-md px-4 py-3 text-body-md border {{ 'bg-light-error-container text-light-on-error-container border-light-error' if cat=='error' else 'bg-success-container text-on-success-container border-success' if cat=='success' else 'bg-light-tertiary-container text-light-on-tertiary-container border-light-tertiary' }}" role="alert">{{ m }}</div>
+  {% endfor %}{% endwith %}
+</div>
+
+<main class="flex-1 w-full {% if role == 'worker' %}pb-24 md:pb-0{% endif %}">{% block content %}{% endblock %}</main>
+
+{% if role == 'worker' %}
+<nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface border-t border-light-outline-variant grid grid-cols-4 pb-[env(safe-area-inset-bottom)]">
+  {% for ep, key, icon in [('worker.jobs','nav_find_work','search'),('worker.my_work','nav_my_work','work_history'),('worker.earnings','nav_my_money','account_balance_wallet'),('worker.sos','nav_sos','sos')] %}
+  <a href="{{ url_for(ep) }}" class="flex flex-col items-center justify-center gap-0.5 py-2 min-h-[60px] {{ 'text-light-error' if ep=='worker.sos' else ('text-light-primary' if request.endpoint==ep else 'text-light-on-surface-variant') }}">
+    <span class="material-symbols-outlined text-[24px]" {% if request.endpoint==ep or ep=='worker.sos' %}style="font-variation-settings:'FILL' 1"{% endif %}>{{ icon }}</span>
+    <span class="text-[11px] font-label">{{ t(key) }}</span></a>{% endfor %}
+</nav>
+{% endif %}
+
+<footer class="{{ 'hidden md:block' if role=='worker' else '' }} border-t border-light-outline-variant py-6 text-center text-body-sm text-light-on-surface-variant">{{ t('footer_note') }}</footer>
+
+<!-- voice status + confirmation dialog (used by static/js/voice.js) -->
+<div id="voice-status" class="hidden fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-40 rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2 text-label-md shadow-lg flex items-center gap-2 max-w-[92vw]" role="status" aria-live="polite">
+  <span class="material-symbols-outlined text-[18px]" id="voice-status-icon">mic</span><span id="voice-status-text"></span></div>
+<dialog id="voice-confirm" class="rounded-xl p-0 backdrop:bg-black/40 w-[min(92vw,420px)]">
+  <div class="p-6 flex flex-col gap-4">
+    <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-voice-pulse text-voice-active flex items-center justify-center"><span class="material-symbols-outlined">record_voice_over</span></span>
+      <h2 class="font-headline text-title-md">{{ t('voice_confirm') }}</h2></div>
+    <p id="voice-confirm-text" class="text-body-lg"></p>
+    <div class="flex gap-3"><button type="button" id="voice-confirm-no" class="flex-1 min-h-[48px] rounded-md border border-light-outline-variant font-label text-label-lg">{{ t('btn_cancel') }}</button>
+      <button type="button" id="voice-confirm-yes" class="flex-1 min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">{{ t('btn_confirm') }}</button></div>
+  </div>
+</dialog>
+<script>
+  window.NIRBHOR = {lang: "{{ lang }}", routes: {jobs:"{{ url_for('worker.jobs') if role=='worker' else '' }}", my_work:"{{ url_for('worker.my_work') if role=='worker' else '' }}",
+    bookings:"{{ url_for('customer.bookings') if role=='customer' else url_for('worker.my_work') if role=='worker' else '' }}",
+    money:"{{ url_for('worker.earnings') if role=='worker' else url_for('customer.payments') if role=='customer' else '' }}", sos:"{{ url_for('worker.sos') if role=='worker' else '' }}"},
+    i18n: {ready:"{{ t('voice_ready') }}", listening:"{{ t('voice_listening') }}", processing:"{{ t('voice_processing') }}", recognized:"{{ t('voice_recognized') }}",
+           confirm:"{{ t('voice_confirm') }}", error:"{{ t('voice_error') }}", unavailable:"{{ t('voice_unavailable') }}"}};
+</script>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/voice.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

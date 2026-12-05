@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}{{ t('nav_my_money') }}{% endblock %}
+{% block content %}<div class="max-w-3xl mx-auto px-4 md:px-6 py-6 flex flex-col gap-6">
+<h1 class="font-headline text-headline-md">{{ t('nav_my_money') }}</h1>
+<div class="grid grid-cols-3 gap-3">
+  {% for bn, en, v, hl in [('মোট আয়','Total earned',total|taka,True),('অপেক্ষমাণ','Awaiting payment',unpaid|taka,False),('সম্পন্ন কাজ','Jobs done',done|bn_num,False)] %}
+  <div class="rounded-xl border p-4 {{ 'bg-soft-green-bg border-light-primary' if hl else 'bg-light-surface border-light-outline-variant' }}"><div class="text-body-sm text-light-on-surface-variant">{{ tr(bn, en) }}</div><div class="font-headline text-title-lg {{ 'text-light-primary' if hl }}">{{ v }}</div></div>{% endfor %}</div>
+<p class="text-body-sm text-light-on-surface-variant">{{ tr('আয় শুধু সম্পন্ন ও পরিশোধিত বুকিং থেকে হিসাব করা হয়।', 'Earnings count only completed and paid bookings.') }}</p>
+<h2 class="font-headline text-title-lg">{{ tr('লেনদেনের ইতিহাস', 'Transaction history') }}</h2>
+<div class="bg-light-surface rounded-xl border border-light-outline-variant overflow-x-auto"><table class="w-full min-w-[560px] text-left text-body-md">
+  <thead class="text-label-md text-light-on-surface-variant bg-light-surface-container-low"><tr>{% for bn, en in [('লেনদেন আইডি','Transaction ID'),('বুকিং','Booking'),('টাকা','Amount'),('মাধ্যম','Method'),('তারিখ','Date'),('অবস্থা','Status')] %}<th class="p-3">{{ tr(bn, en) }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for x in credits %}<tr class="border-t border-light-outline-variant"><td class="p-3 font-mono text-mono-md">{{ x.txn_id }}{% if x.is_sandbox %} <span class="text-[10px] px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container">SANDBOX</span>{% endif %}</td><td class="p-3">#{{ x.booking_id|bn_num }}</td><td class="p-3 font-label">{{ x.amount|taka }}</td><td class="p-3">{{ t('pay_' ~ x.method) }}</td><td class="p-3">{{ x.created_at|dt('%d %b %Y') }}</td><td class="p-3">{{ t('st_' ~ x.status) }}</td></tr>
+  {% else %}<tr><td colspan="6" class="p-6 text-center text-light-on-surface-variant">{{ tr('এখনও কোনো লেনদেন নেই।', 'No transactions yet.') }}</td></tr>{% endfor %}</tbody></table></div>
+</div>{% endblock %}

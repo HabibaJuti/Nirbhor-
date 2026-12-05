@@ -1,0 +1,12 @@
+{% extends 'worker/reg_base.html' %}
+{% block step_title %}{{ tr('ছবি ও মুখ যাচাই', 'Photo & face check') }}{% endblock %}
+{% block step_body %}
+<p class="text-body-md text-light-on-surface-variant">{{ tr('একটি পরিষ্কার প্রোফাইল ছবি এবং NID-র সাথে মিলিয়ে দেখার জন্য একটি সেলফি দিন। অ্যাডমিন নিজে ছবি মিলিয়ে দেখবেন (স্বয়ংক্রিয় মুখ-মিলানো নেই)।', 'Add a clear profile photo and a selfie to compare with the NID. An admin compares them manually (there is no automatic face matching).') }}</p>
+<div class="grid sm:grid-cols-2 gap-4">
+  {% for name, bn, en, doc, cam, pub in [('photo','প্রোফাইল ছবি','Profile photo',photo,'user',True),('face','মুখ যাচাইয়ের সেলফি','Verification selfie',face,'user',False)] %}
+  <div class="flex flex-col gap-2"><label class="font-label text-label-md" for="{{ name }}">{{ tr(bn, en) }}</label>
+    <input id="{{ name }}" name="{{ name }}" type="file" accept="image/jpeg,image/png,image/webp" capture="{{ cam }}" {% if not doc %}required{% endif %}
+      class="text-body-md file:mr-3 file:min-h-[44px] file:px-4 file:rounded-md file:border-0 file:bg-light-primary file:text-light-on-primary">
+    {% if doc %}<img src="{{ url_for('admin.document', did=doc.id) }}" alt="" class="h-40 w-full object-cover rounded-md border border-light-outline-variant">{% endif %}
+    <span class="text-body-sm text-light-on-surface-variant">{{ tr('গ্রাহকদের দেখানো হবে।', 'Shown to customers.') if pub else tr('শুধু অ্যাডমিন দেখবেন।', 'Admins only.') }}</span></div>{% endfor %}
+</div>{% endblock %}

@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="bn"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>কর্মী ড্যাশবোর্ড ওয়েব — নির্ভর (Nirbhor)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'voice-active': '#1D6FA5',
+        'voice-pulse': '#E7F2FF',
+        'soft-green-bg': '#E6F4EC',
+        'light-primary': '#006037',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B7A4B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#54615B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E6DE',
+        'light-on-secondary-container': '#121E19',
+        'light-tertiary': '#005787',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E7F2FF',
+        'light-on-tertiary-container': '#001D32',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF9',
+        'light-on-background': '#111C2D',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E6ECE9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F7F5',
+        'light-surface-container': '#EBF2EE',
+        'light-surface-container-high': '#E2ECE7',
+        'light-surface-container-highest': '#D8E6DE',
+        'light-on-surface': '#111C2D',
+        'light-surface-variant': '#DAE5DA',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A70',
+        'light-outline-variant': '#BEC9BE',
+        'light-inverse-surface': '#263143',
+        'light-inverse-on-surface': '#ECF1FF',
+        'light-inverse-primary': '#80D9A1',
+        'dark-primary': '#80D9A1',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B7A4B',
+        'dark-on-primary-container': '#ACFFC8',
+        'dark-secondary': '#BCCAC2',
+        'dark-on-secondary': '#27332E',
+        'dark-secondary-container': '#3D4A44',
+        'dark-on-secondary-container': '#E6F4EC',
+        'dark-tertiary': '#94CCFF',
+        'dark-on-tertiary': '#003352',
+        'dark-tertiary-container': '#1F70A6',
+        'dark-on-tertiary-container': '#E0EEFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#081425',
+        'dark-on-background': '#D8E3FB',
+        'dark-surface': '#0F1B2D',
+        'dark-surface-dim': '#081425',
+        'dark-surface-bright': '#2F3A4C',
+        'dark-surface-container-lowest': '#040E1F',
+        'dark-surface-container-low': '#111C2D',
+        'dark-surface-container': '#152031',
+        'dark-surface-container-high': '#1F2A3C',
+        'dark-surface-container-highest': '#2A3548',
+        'dark-on-surface': '#D8E3FB',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BEC9BE',
+        'dark-outline': '#88948A',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#D8E3FB',
+        'dark-inverse-on-surface': '#263143',
+        'dark-inverse-primary': '#006D3F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Instrument Sans', 'Hind Siliguri', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Worker Web Header -->
+    <header class="bg-light-surface border-b border-light-outline-variant sticky top-0 z-20">
+      <div class="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">home_health</span>
+            </div>
+            <span class="font-headline text-title-lg text-light-on-surface" data-bn="নির্ভর" data-en="Nirbhor">নির্ভর</span>
+          </a>
+          <nav class="hidden md:flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5" data-bn="কাজ খুঁজুন" data-en="Find Work">কাজ খুঁজুন</a>
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5" data-bn="আমার কাজ" data-en="My Work">আমার কাজ</a>
+            <a href="../worker-earnings-web/WorkerEarningsWeb.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5" data-bn="আমার টাকা ও লেনদেন" data-en="Earnings &amp; History">আমার টাকা ও লেনদেন</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="toggleLang()" id="lang-btn" class="px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm">English</button>
+          <div class="flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCl93SQWqUBQystObG8G8A8ohd9_gopJYqTLIUOXonXpXJQH21pVJHaVs-zHBPUKjaHqMHWS4EXqNfRnFFQ65GjZEklAdScOKL-ugmb8CeT0nfHAINIsUIKRy0po3HlZiOf-VyUWl7JBOdr5xdJ4A6ykFx4WSNeuoKBQWZApDUihux0AZtiMOYi-xRJffTxJBLfEk1tdd57Cs24mfan6oqCBVhqGXuzcCcpR8g-NWDC7iMk5tQlbw" alt="রহিমা বেগম" class="w-9 h-9 rounded-full object-cover border border-light-primary">
+            <span class="hidden sm:inline font-label text-label-md text-light-on-surface" data-bn="রহিমা বেগম" data-en="Rahima Begum">রহিমা বেগম</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[1280px] w-full mx-auto px-6 py-8 flex flex-col gap-8">
+      <!-- 4 Main Action Cards Row -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <a href="#" class="bg-soft-green-bg rounded-xl border border-light-primary p-5 flex items-center gap-4">
+          <span class="w-12 h-12 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">search</span>
+          </span>
+          <div>
+            <div class="font-headline text-title-md text-light-on-surface" data-bn="কাজ খুঁজুন" data-en="Find Work">কাজ খুঁজুন</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant" data-bn="৫টি নতুন কাজ" data-en="5 new jobs">৫টি নতুন কাজ</div>
+          </div>
+        </a>
+
+        <a href="#" class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex items-center gap-4 hover:border-light-primary">
+          <span class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">work_history</span>
+          </span>
+          <div>
+            <div class="font-headline text-title-md text-light-on-surface" data-bn="আমার কাজ" data-en="My Work">আমার কাজ</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant" data-bn="২টি আসন্ন বুকিং" data-en="2 upcoming">২টি আসন্ন বুকিং</div>
+          </div>
+        </a>
+
+        <a href="../worker-earnings-web/WorkerEarningsWeb.html" class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex items-center gap-4 hover:border-light-primary">
+          <span class="w-12 h-12 rounded-md bg-light-tertiary-container text-light-tertiary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+          </span>
+          <div>
+            <div class="font-headline text-title-md text-light-on-surface" data-bn="আমার টাকা" data-en="My Money">আমার টাকা</div>
+            <div class="font-label text-label-md text-light-primary tabular-nums">৳ ১৪,৫০০</div>
+          </div>
+        </a>
+
+        <a href="../worker-sos/EmergencySos.html" class="bg-light-error-container rounded-xl border border-light-error p-5 flex items-center gap-4">
+          <span class="w-12 h-12 rounded-md bg-light-error text-light-on-error flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">sos</span>
+          </span>
+          <div>
+            <div class="font-headline text-title-md text-light-on-error-container" data-bn="জরুরি সাহায্য" data-en="Emergency SOS">জরুরি সাহায্য</div>
+            <div class="font-body text-body-sm text-light-on-error-container" data-bn="তাৎক্ষণিক সহায়তা" data-en="Instant alert">তাৎক্ষণিক সহায়তা</div>
+          </div>
+        </a>
+      </section>
+
+      <!-- Two-Column Web Content: New Booking Requests + Upcoming/Profile Status -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <section class="lg:col-span-7 flex flex-col gap-4">
+          <h1 class="font-headline text-headline-sm text-light-on-surface" data-bn="নতুন কাজের অনুরোধ" data-en="New Job Requests">নতুন কাজের অনুরোধ</h1>
+          <article class="bg-light-surface rounded-xl border border-light-outline-variant p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-bn="ঘর পরিষ্কার • দৈনিক" data-en="House Cleaning • Daily">ঘর পরিষ্কার • দৈনিক</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-bn="ধানমন্ডি ২৭, ঢাকা • আগামীকাল সকাল ৯:০০ – বিকাল ৫:০০" data-en="Dhanmondi 27, Dhaka • Tomorrow 9 AM – 5 PM">ধানমন্ডি ২৭, ঢাকা • আগামীকাল সকাল ৯:০০ – বিকাল ৫:০০</p>
+              </div>
+              <span class="font-headline text-headline-sm text-light-primary tabular-nums">৳ ৮০০</span>
+            </div>
+            <div class="flex items-center gap-3 pt-1">
+              <button type="button" class="flex-1 min-h-[48px] px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg" data-bn="গ্রহণ করুন" data-en="Accept">গ্রহণ করুন</button>
+              <button type="button" class="flex-1 min-h-[48px] px-5 py-2.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg" data-bn="প্রত্যাখ্যান করুন" data-en="Reject">প্রত্যাখ্যান করুন</button>
+            </div>
+          </article>
+        </section>
+
+        <aside class="lg:col-span-5 flex flex-col gap-5">
+          <div class="bg-light-surface rounded-xl border border-light-outline-variant p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-title-md text-light-on-surface" data-bn="প্রোফাইল সম্পূর্ণতা" data-en="Profile Completion">প্রোফাইল সম্পূর্ণতা</span>
+              <span class="font-label text-label-lg text-light-primary tabular-nums">৮৫%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div class="w-[85%] h-full rounded-full bg-light-primary"></div>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-bn="আপনার কাজের রেট যোগ করলে ১০০% সম্পূর্ণ হবে।" data-en="Add your service rates to reach 100%.">আপনার কাজের রেট যোগ করলে ১০০% সম্পূর্ণ হবে।</p>
+          </div>
+
+          <!-- Voice Assistant Card -->
+          <div class="bg-light-tertiary-container rounded-xl border border-light-tertiary p-5 flex items-center justify-between gap-4">
+            <div>
+              <h3 class="font-headline text-title-md text-light-on-tertiary-container" data-bn="বাংলা ভয়েস সহকারী" data-en="Bangla Voice Assistant">বাংলা ভয়েস সহকারী</h3>
+              <p class="font-body text-body-sm text-light-on-tertiary-container" data-bn="বলুন: “আমার কাজ দেখাও” বা “আমার টাকা দেখাও”" data-en="Say: “Show my jobs” or “Show my money”">বলুন: “আমার কাজ দেখাও” বা “আমার টাকা দেখাও”</p>
+            </div>
+            <button type="button" aria-label="ভয়েস সহকারী" class="w-12 h-12 shrink-0 rounded-full bg-voice-active text-light-on-tertiary flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">mic</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let lang = 'bn';
+    function toggleLang() {
+      lang = lang === 'bn' ? 'en' : 'bn';
+      document.getElementById('lang-btn').textContent = lang === 'bn' ? 'English' : 'বাংলা';
+      document.querySelectorAll('[data-bn]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% from 'macros.html' import badge with context %}{% block title %}SOS{% endblock %}
+{% block content %}<div class="max-w-[1280px] mx-auto px-4 md:px-6 py-6 flex flex-col gap-4"><h1 class="font-headline text-headline-md">{{ tr('জরুরি (SOS) রিপোর্ট', 'Emergency (SOS) reports') }}</h1>
+<p class="text-body-sm text-light-on-surface-variant">{{ tr('এই ব্যবস্থা পুলিশকে স্বয়ংক্রিয়ভাবে জানায় না। প্রয়োজনে আপনি নিজে যোগাযোগ করুন।', 'This does not automatically alert the police. Contact responders yourself when needed.') }}</p>
+{% for r in items %}<article class="bg-light-surface rounded-xl border {{ 'border-light-error' if r.status == 'open' and not r.is_test else 'border-light-outline-variant' }} p-5 flex flex-col gap-2">
+ <div class="flex flex-wrap justify-between gap-2"><div class="font-headline text-title-md">{{ r.worker.user.name }} · <span class="font-mono">{{ r.worker.user.phone }}</span>{% if r.is_test %} <span class="px-2 py-0.5 rounded bg-warning-container text-on-warning-container text-label-sm">TEST</span>{% endif %}</div>{{ badge(r.status) }}</div>
+ <div class="text-body-md text-light-on-surface-variant">{{ r.created_at|dt }} · {{ r.worker.location_text(lang) }}</div>
+ {% if r.gps_lat %}<a class="text-light-primary" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat={{ r.gps_lat }}&mlon={{ r.gps_lng }}#map=17/{{ r.gps_lat }}/{{ r.gps_lng }}">{{ tr('মানচিত্রে দেখুন', 'View on map') }} ({{ '%.4f'|format(r.gps_lat) }}, {{ '%.4f'|format(r.gps_lng) }})</a>{% endif %}
+ {% if r.note %}<p class="text-body-md">“{{ r.note }}”</p>{% endif %}
+ <form method="post" class="flex gap-2 pt-1"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ r.id }}">
+  {% for s in ['handling','resolved'] %}{% if r.status != s %}<button name="status" value="{{ s }}" class="min-h-[40px] px-4 rounded-md border border-light-primary text-light-primary font-label text-label-md">{{ t('st_' ~ s) }}</button>{% endif %}{% endfor %}</form>
+</article>{% else %}<p class="text-light-on-surface-variant">—</p>{% endfor %}</div>{% endblock %}

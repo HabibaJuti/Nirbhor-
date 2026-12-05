@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}{{ t('btn_pay') }}{% endblock %}
+{% block content %}<div class="max-w-md mx-auto px-4 py-8"><form method="post" class="bg-light-surface rounded-xl border border-light-outline-variant p-6 flex flex-col gap-5">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h1 class="font-headline text-headline-md">{{ tr('পেমেন্ট করুন', 'Pay for booking') }} #{{ b.id|bn_num }}</h1>
+  <div class="rounded-md bg-soft-green-bg p-4 flex justify-between"><span>{{ b.category.name(lang) }} · {{ b.duration.name(lang) }}</span><b class="text-light-primary">{{ b.amount|taka }}</b></div>
+  <div class="grid grid-cols-2 gap-3">
+    {% for code, color in [('bkash','#E2136E'),('nagad','#F6921E')] %}<label class="cursor-pointer"><input type="radio" name="method" value="{{ code }}" required class="peer sr-only">
+      <span class="min-h-[88px] rounded-xl border-2 border-light-outline-variant peer-checked:border-light-primary peer-checked:bg-soft-green-bg flex flex-col items-center justify-center gap-1"><span class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold" style="background:{{ color }}">{{ code[0]|upper }}</span><span class="font-label text-label-lg">{{ t('pay_' ~ code) }}</span></span></label>{% endfor %}</div>
+  {% if config.PAYMENT_MODE != 'live' %}<p class="rounded-md bg-warning-container text-on-warning-container p-3 text-body-sm">{{ tr('স্যান্ডবক্স মোড: এটি একটি পরীক্ষামূলক পেমেন্ট। আসল টাকা কাটা হবে না।', 'Sandbox mode: this is a test payment. No real money is charged.') }}</p>
+  {% else %}<p class="text-body-sm text-light-on-surface-variant">{{ tr('পেমেন্ট প্রদানকারীর নিজস্ব পেজে পিন/ওটিপি দিন। নির্ভর কখনও আপনার পেমেন্ট পিন দেখে না।', 'Enter your PIN/OTP on the provider\'s own page. Nirbhor never sees your payment PIN.') }}</p>{% endif %}
+  <button class="min-h-[52px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">{{ t('btn_pay') }}</button></form></div>{% endblock %}

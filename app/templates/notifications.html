@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}{{ t('nav_notifications') }}{% endblock %}{% block content %}
+<div class="max-w-2xl mx-auto px-4 md:px-6 py-8 flex flex-col gap-3">
+  <h1 class="font-headline text-headline-md mb-2">{{ t('nav_notifications') }}</h1>
+  {% for n in items %}<a href="{{ n.link or '#' }}" class="bg-light-surface border border-light-outline-variant rounded-lg p-4 flex flex-col gap-1">
+    <span class="text-body-lg">{{ n.text_bn if lang=='bn' else n.text_en }}</span><span class="text-body-sm text-light-on-surface-variant">{{ n.created_at|dt }}</span></a>
+  {% else %}<p class="text-light-on-surface-variant">{{ tr('কোনো বিজ্ঞপ্তি নেই।', 'No notifications.') }}</p>{% endfor %}
+</div>{% endblock %}

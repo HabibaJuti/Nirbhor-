@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<div class="max-w-md mx-auto px-6 py-20 text-center flex flex-col gap-4">
+  <div class="font-mono text-[56px] text-light-primary">{{ code|bn_num }}</div>
+  <p class="text-title-lg">{% if code == 404 %}{{ tr('পাতাটি পাওয়া যায়নি।', 'Page not found.') }}{% elif code == 403 %}{{ tr('এই পাতায় আপনার প্রবেশাধিকার নেই।', 'You do not have access to this page.') }}{% elif code == 413 %}{{ tr('ফাইল খুব বড় (সর্বোচ্চ ৮ MB)।', 'File too large (max 8 MB).') }}{% else %}{{ tr('কিছু ভুল হয়েছে। আবার চেষ্টা করুন।', 'Something went wrong. Please try again.') }}{% endif %}</p>
+  <a href="/" class="mx-auto min-h-[48px] px-6 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg flex items-center">{{ t('nav_home') }}</a>
+</div>{% endblock %}

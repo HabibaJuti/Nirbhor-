@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% from 'macros.html' import field with context %}{% block title %}{{ t('nav_register') }}{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto px-4 py-10">
+<form method="post" class="bg-light-surface rounded-xl border border-light-outline-variant p-6 md:p-8 shadow-sm flex flex-col gap-5" autocomplete="off">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div><h1 class="font-headline text-headline-md">{{ tr('নতুন অ্যাকাউন্ট', 'Create your account') }}</h1><p class="text-body-md text-light-on-surface-variant">{{ tr('মোবাইল নম্বর ও একটি ৪ সংখ্যার পিন ঠিক করুন।', 'Choose a mobile number and a 4-digit PIN.') }}</p></div>
+  {{ field('phone','মোবাইল নম্বর','Mobile number','tel',phone,voice='phone',prompt_bn='আপনার মোবাইল নম্বরটি বলুন।',prompt_en='Say your mobile number.',placeholder='০১৭১২৩৪৫৬৭৮',maxlength=18,inputmode='numeric',mono=True) }}
+  {{ field('pin','৪ সংখ্যার পিন','4-digit PIN','password','',placeholder='••••',maxlength=4,inputmode='numeric',mono=True,autocomplete='new-password') }}
+  {{ field('pin2','পিন আবার দিন','Repeat PIN','password','',placeholder='••••',maxlength=4,inputmode='numeric',mono=True,autocomplete='new-password') }}
+  <button class="min-h-[52px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">{{ tr('অ্যাকাউন্ট খুলুন', 'Create account') }}</button>
+  <a class="text-center text-light-primary text-body-md" href="{{ url_for('auth.login') }}">{{ tr('আগেই অ্যাকাউন্ট আছে? লগইন', 'Already registered? Log in') }}</a>
+</form></div>{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block title %}{{ tr('কর্মী নিবন্ধন', 'Worker registration') }}{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 md:px-6 py-6 md:py-10 flex flex-col gap-5">
+  <div class="flex flex-col gap-2">
+    <div class="flex items-center justify-between"><h1 class="font-headline text-headline-md">{% block step_title %}{% endblock %}</h1>
+      <span class="font-label text-label-md text-light-on-surface-variant">{{ tr('ধাপ', 'Step') }} {{ step|bn_num }}/{{ steps|bn_num }}</span></div>
+    <div class="h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div class="h-full bg-light-primary" style="width: {{ (step / steps * 100)|round }}%"></div></div>
+    <nav class="flex gap-1.5 overflow-x-auto" aria-label="steps">{% for i in range(1, steps + 1) %}
+      <a href="{{ url_for('worker.register', step=i) }}" class="min-w-[36px] h-9 px-2 rounded-full flex items-center justify-center text-label-md border {{ 'bg-light-primary text-light-on-primary border-light-primary' if i == step else 'border-light-outline-variant text-light-on-surface-variant' }}">{{ i|bn_num }}</a>{% endfor %}</nav>
+    {% if w.verification_status != 'incomplete' %}<p class="text-body-md">{{ tr('যাচাইয়ের অবস্থা:', 'Verification:') }} {% from 'macros.html' import badge with context %}{{ badge(w.verification_status) }}</p>{% endif %}
+  </div>
+  <form method="post" enctype="multipart/form-data" class="bg-light-surface rounded-xl border border-light-outline-variant p-5 md:p-6 flex flex-col gap-5">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="step" value="{{ step }}">
+    {% block step_body %}{% endblock %}
+    <div class="flex flex-wrap gap-3 pt-2">
+      {% if step > 1 %}<a href="{{ url_for('worker.register', step=step - 1) }}" class="min-h-[52px] px-5 rounded-md border border-light-outline-variant font-label text-label-lg flex items-center">{{ t('btn_back') }}</a>{% endif %}
+      <button name="action" value="later" formnovalidate class="min-h-[52px] px-5 rounded-md border border-light-primary text-light-primary font-label text-label-lg">{{ tr('সংরক্ষণ করে পরে করব', 'Save & continue later') }}</button>
+      <button name="action" value="next" class="min-h-[52px] px-6 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg flex-1 sm:flex-none">{{ t('btn_submit') if step == steps else t('btn_next') }}</button>
+    </div>
+  </form>
+</div>{% endblock %}
