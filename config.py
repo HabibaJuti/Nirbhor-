@@ -55,7 +55,7 @@ class Config:
     # Login protection
     MAX_FAILED_LOGINS = int(os.environ.get("MAX_FAILED_LOGINS", 5))
     LOCKOUT_MINUTES = int(os.environ.get("LOCKOUT_MINUTES", 15))
-    IP_LOGIN_LIMIT = int(os.environ.get("IP_LOGIN_LIMIT", 20))  # attempts / 10 min / IP
+    IP_LOGIN_LIMIT = int(os.environ.get("IP_LOGIN_LIMIT", 40))  # attempts / 10 min / IP
 
     # Money
     PLATFORM_FEE_PERCENT = float(os.environ.get("PLATFORM_FEE_PERCENT", 0))

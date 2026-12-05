@@ -66,7 +66,9 @@ def create_app(config_class=Config):
         if app.config["ADMIN_PHONE"] and app.config["ADMIN_PIN"]:
             ensure_admin(app.config["ADMIN_PHONE"], app.config["ADMIN_PIN"], app.config["ADMIN_NAME"])
         if app.config["AUTO_DEMO"] and app.config["DEMO_MODE"]:
-            from .services.demo import ensure_demo_images, seed_full_demo
+            from .services.demo import ensure_demo_images, purge_demo, seed_full_demo
+            if os.environ.get("DEMO_RESEED") == "1":   # replace the old demo set once, then remove this variable
+                purge_demo()
             seed_full_demo()
             ensure_demo_images()
 
