@@ -1,7 +1,8 @@
 """Speech-to-text adapters. 100 % local: audio never leaves the server and is deleted after use.
 
 Engines
-  none     (default) -> always raises EngineUnavailable; the UI falls back to manual input.
+  browser  (default) -> recognition happens in the visitor's Chrome/Edge (Google service); the server only parses text.
+  none     -> always raises EngineUnavailable; the UI falls back to manual input.
   whisper  -> faster-whisper running locally (pip install faster-whisper). Language forced to Bengali.
               Open-source, no API key. Bengali accuracy of small models is MODERATE: that is why
               every result is shown to the user and sensitive commands need confirmation.
@@ -28,7 +29,7 @@ class NullEngine(SpeechEngine):
     name = "none"
 
     def transcribe(self, path, lang="bn"):
-        raise EngineUnavailable("No local speech engine configured (VOICE_ENGINE=none).")
+        raise EngineUnavailable("No server-side speech engine is enabled (set VOICE_ENGINE=whisper, or use the browser engine).")
 
 
 class WhisperEngine(SpeechEngine):

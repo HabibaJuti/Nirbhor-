@@ -70,7 +70,7 @@
  "voice_recognized": "Recognized",
  "voice_confirm": "Confirmation required",
  "voice_error": "Error",
- "voice_unavailable": "Bangla voice is not enabled on this device. Please type instead.",
+ "voice_unavailable": "Voice is not available in this browser. Use Chrome or type instead.",
  "demo_badge": "DEMO",
  "footer_note": "Nirbhor — trusted household help",
  "lang_toggle": "বাংলা",

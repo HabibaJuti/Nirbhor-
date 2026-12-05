@@ -10,9 +10,9 @@ SOS; reviews; local Python voice services (no paid AI API).
 3. Open <http://localhost:5000>.
 4. Create the admin (once): in a terminal inside this folder  
    `venv\Scripts\activate` then `flask --app run create-admin` (asks for phone + hidden PIN).
-5. Optional demo data (3 workers + 1 customer, all labelled DEMO, PIN `1234`): `flask --app run seed-demo`.
+5. Full demo data (8 workers, 4 customers, 17 bookings, payments, reviews, SOS; all labelled DEMO, PIN `1234`): `python demo_full.py`.
 
-Tests: `pip install pytest` then `python -m pytest -q tests` (26 tests: auth, lockout, RBAC, uploads, booking/payment/review, SOS, admin, voice parsing, every page in bn+en).
+Tests: `pip install pytest` then `python -m pytest -q tests` (26 tests, also passing on PostgreSQL via `TEST_DATABASE_URL`: auth, lockout, RBAC, uploads, booking/payment/review, SOS, admin, voice parsing, every page in bn+en).
 
 ## What is implemented (and tested)
 | Area | Status |
@@ -33,8 +33,9 @@ Tests: `pip install pytest` then `python -m pytest -q tests` (26 tests: auth, lo
 | PWA manifest + service worker (static files only); site works without installing | ✅ |
 
 ## Honest limitations
-* **Bangla speech recognition**: no engine is bundled. `VOICE_ENGINE=none` (default) means the mic buttons say "voice not available, please type" – never a fake transcript. To enable local recognition: `pip install faster-whisper`, set `VOICE_ENGINE=whisper` (needs ~1–2 GB RAM for `small`; first run downloads the model). Whisper-small Bengali accuracy is only moderate, which is why everything is read back and confirmed. You can plug a better Bangla model by subclassing `SpeechEngine` in `app/voice/stt.py`. Not tested here with real recordings.
-* **Text-to-speech**: first the phone/browser's own on-device voice (needs a Bangla voice installed, common on Android), then Python `espeak-ng` if installed (robotic). Otherwise the prompt is shown as text.
+* **Voice (default `VOICE_ENGINE=browser`)**: speech recognition runs in the visitor's **Chrome or Edge** (Android and desktop) using the browser's built-in recognizer, which **sends the audio to Google**. The app asks for consent first, warns before a spoken PIN, and always shows what it understood before filling a field. It needs internet and **HTTPS** (Render provides it; `localhost` also works). Firefox and some iPhone browsers have no such recognizer, so there the mic says "use Chrome or type". Accuracy for Bangla is decided by Google and varies, especially with noise and accents. The browser flow was tested here only with a *simulated* recognizer (consent, read-back, field filling, accept/reject confirmation, navigation); try it on a real phone.  
+  Offline alternative: `VOICE_ENGINE=whisper` (`pip install faster-whisper`, runs on your own server, needs RAM, not for free hosts). `none` = typing only.
+* **Spoken prompts**: first the device's own Bangla voice, then Python `espeak-ng` if installed, then Google Translate's unofficial speech URL (may stop working at any time, only after consent). The text of every prompt is always shown on screen.
 * **OCR/barcode** (`pytesseract`, `pyzbar`, optional) give admins a *hint only*; they do not prove an NID is genuine. **Face verification is manual** (admin compares selfie and NID) – there is no automatic face matching.
 * **Live bKash/Nagad** are not implemented; you must get merchant sandbox credentials and write the two provider classes.
 * PINs are 4 digits by design, so lockout is essential; add OTP/2FA for admins before real launch.
@@ -44,11 +45,15 @@ Tests: `pip install pytest` then `python -m pytest -q tests` (26 tests: auth, lo
 ## Admin
 `flask --app run create-admin` (preferred) or set `ADMIN_PHONE` + `ADMIN_PIN` in the environment for first start. Admin pages: workers & NID review, customers, bookings, transactions, SOS, complaints, reviews, services/durations, audit log.
 
-## Deploy (free options)
-**Netlify and Vercel are not suitable for this version** (Flask server + database + private file uploads). Use:
-1. **PythonAnywhere (free)** – best fit: Flask + SQLite work and files persist.  
-   Upload/clone the repo → *Web* tab → new Flask app (manual config, Python 3.10+) → set virtualenv, `pip install -r requirements.txt`, WSGI file: `from run import app as application`; env vars in the WSGI file (`SECRET_KEY`, `APP_ENV=production`, `DEMO_MODE=1`). Reload. URL: `yourname.pythonanywhere.com`.
-2. **Render (free web service)** + free Postgres (Supabase/Neon): connect the GitHub repo (`render.yaml` included), add `DATABASE_URL`. ⚠ Free Render has an **ephemeral disk – uploaded NID images are lost on restart/redeploy**, and the site sleeps when idle. Fine for demos, not for real NID data (needs a paid disk or object storage).
+## Deploy on Render (free) with a free Postgres
+1. Push this folder to a new GitHub repository (`git init`, `git add .`, `git commit`, `git remote add origin ...`, `git push -u origin main`). `.env` and `instance/` are git-ignored.
+2. Make a free Postgres at **neon.tech** (or Supabase: use the *Session pooler* string, Render has no IPv6). Copy the connection string.
+3. On render.com: **New → Blueprint**, pick the repo (it reads `render.yaml`). Fill the three secrets it asks for: `DATABASE_URL` (the string from step 2), `ADMIN_PHONE`, `ADMIN_PIN`.
+4. Deploy. Open the `https://nirbhor-xxxx.onrender.com` link. Log in as admin once, then **delete `ADMIN_PIN`** in Render → Environment.
+5. `AUTO_DEMO=1` + `DEMO_MODE=1` fill the site with labelled demo data on first start. For real use set both to `0`.
+
+Notes: one gunicorn worker on purpose. Free web services sleep after ~15 min idle (first visit takes ~1 min). The free disk is **ephemeral: uploaded NID images are lost on restart** (demo images are redrawn automatically). Do not collect real NID data on the free plan; use a paid disk or object storage first.  
+Other hosts: PythonAnywhere (free) works with SQLite and keeps files. Netlify/Vercel cannot run this Flask server.
 
 ## Project layout
 `app/` models, routes, services (bookings, payments, seed, nid), voice (parsing, stt, tts), templates, static · `data/bangladesh_locations.json` · `tests/` · `config.py` · `run.py` · `design_reference/` (original Stitch screens, renamed) · `design_system.md`.

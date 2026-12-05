@@ -1,18 +1,31 @@
+# Render Blueprint. One gunicorn worker on purpose: tables + reference data are created at start-up,
+# and two workers booting at once on an empty database would race.
 services:
   - type: web
     name: nirbhor
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn run:app --workers 2 --timeout 120
+    buildCommand: pip install -r requirements.txt && pip install psycopg2-binary
+    startCommand: gunicorn run:app --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
       - key: APP_ENV
         value: production
       - key: SECRET_KEY
         generateValue: true
       - key: DEMO_MODE
         value: "1"
-      - key: DATABASE_URL
+      - key: AUTO_DEMO
+        value: "1"
+      - key: VOICE_ENGINE
+        value: browser
+      - key: PAYMENT_MODE
+        value: sandbox
+      - key: DATABASE_URL        # paste your Postgres URL in the Render dashboard (see README)
         sync: false
-      - key: PYTHON_VERSION
-        value: 3.11.9
+      - key: ADMIN_PHONE         # your admin phone, e.g. 01711111111
+        sync: false
+      - key: ADMIN_PIN           # 4-digit PIN; delete this variable after the first successful login
+        sync: false

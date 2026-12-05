@@ -70,7 +70,7 @@
  "voice_recognized": "বুঝেছি",
  "voice_confirm": "নিশ্চিত করুন",
  "voice_error": "সমস্যা হয়েছে",
- "voice_unavailable": "এই ডিভাইসে বাংলা ভয়েস চালু নেই। অনুগ্রহ করে লিখে দিন।",
+ "voice_unavailable": "এই ব্রাউজারে বাংলা ভয়েস চালু নেই। অনুগ্রহ করে Chrome ব্যবহার করুন অথবা লিখে দিন।",
  "demo_badge": "ডেমো",
  "footer_note": "নির্ভর — বিশ্বস্ত গৃহকর্মী সেবা",
  "lang_toggle": "English",

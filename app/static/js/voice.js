@@ -23,19 +23,26 @@
     const want = bn ? 'bn' : 'en';
     return speechSynthesis.getVoices().some((v) => v.lang.toLowerCase().startsWith(want));
   }
-  async function speak(text) {
+  async function speakInner(text) {
     if (!text) return;
     try {
       if (haveBrowserVoice()) {
         await new Promise((res) => { const u = new SpeechSynthesisUtterance(text); u.lang = bn ? 'bn-BD' : 'en-US'; u.onend = u.onerror = res; speechSynthesis.cancel(); speechSynthesis.speak(u); });
         return;
       }
+      if (!consented()) return;   // never send text to Google without consent
       if (bn) {
         const r = await NirbhorFetch('/api/voice/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
         if (r.ok) { const a = new Audio(URL.createObjectURL(await r.blob())); await new Promise((res) => { a.onended = a.onerror = res; a.play().catch(res); }); }
       }
+      // last resort: Google Translate's public speech URL (unofficial; may stop working). Text is shown on screen anyway.
+      const g = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + (bn ? 'bn' : 'en') + '&q=' + encodeURIComponent(text.slice(0, 180));
+      const a = new Audio(g); await new Promise((res) => { a.onended = a.onerror = res; a.play().catch(res); });
     } catch (e) { /* text prompt is still shown on screen */ }
   }
+
+  // a prompt that cannot play (no voice, blocked network) must never block listening
+  function speak(text) { return Promise.race([speakInner(text), new Promise((res) => setTimeout(res, 6000))]); }
 
   function confirmDialog(text) {
     return new Promise((resolve) => {
@@ -45,6 +52,37 @@
       const done = (v) => { yes.onclick = no.onclick = null; d.close(); resolve(v); };
       yes.onclick = () => done(true); no.onclick = () => done(false); d.oncancel = () => done(false);
       d.showModal(); setStatus('confirm', null, true);
+    });
+  }
+
+
+  /* ---------- which recognition engine? server (local Python) | browser (Chrome/Edge, Google) | none ---------- */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let mode = null;
+  async function getMode() {
+    if (mode) return mode;
+    try { mode = (await (await fetch('/api/voice/status')).json()).mode; } catch (e) { mode = 'none'; }
+    if (mode === 'browser' && !SR) mode = 'none';   // e.g. Firefox, some iPhone browsers
+    return mode;
+  }
+  const consented = () => { try { return localStorage.getItem('nirbhor_voice_ok') === '1'; } catch (e) { return false; } };
+  async function ensureConsent() {
+    if (consented()) return true;
+    const ok = await confirmDialog(bn
+      ? 'ভয়েস ইনপুট চালু করলে আপনার কথা Google-এর স্পিচ সার্ভিসে (Chrome/Edge-এর মাধ্যমে) পাঠানো হয়। চাইলে সবসময় লিখে দিতে পারেন। চালিয়ে যাবেন?'
+      : 'Voice input sends your speech to Google\'s speech service (through Chrome/Edge). You can always type instead. Continue?');
+    if (ok) { try { localStorage.setItem('nirbhor_voice_ok', '1'); } catch (e) { /* ignore */ } }
+    return ok;
+  }
+  function recognizeInBrowser() {
+    return new Promise((resolve, reject) => {
+      const r = new SR();
+      r.lang = bn ? 'bn-BD' : 'en-US'; r.interimResults = false; r.maxAlternatives = 1; r.continuous = false;
+      active = { stop: () => r.stop() };
+      r.onresult = (e) => { const a = e.results[0][0]; resolve({ text: a.transcript, confidence: a.confidence || 0.7 }); };
+      r.onerror = (e) => { active = null; reject(Object.assign(new Error(e.error), { code: e.error })); };
+      r.onend = () => { active = null; resolve(null); };
+      r.start();
     });
   }
 
@@ -79,30 +117,49 @@
   }
 
   async function handle(btn) {
-    if (active) { active.stop(); return; }                       // second tap = stop recording
+    if (active) { active.stop(); return; }                       // second tap = stop listening
     const kind = btn.dataset.voice, target = btn.dataset.target ? document.querySelector(btn.dataset.target) : null;
+    const m = await getMode();
+    if (m === 'none') { setStatus('error', I.unavailable); target && target.focus(); return; }
+    if (m === 'browser' && !(await ensureConsent())) { target && target.focus(); return; }
     if (kind === 'pin' && !pinWarned) {
-      const ok = await confirmDialog(bn ? 'সতর্কতা: পিন মুখে বললে আশেপাশের মানুষ শুনতে পারে। নিরাপদ থাকতে নিচের নম্বর প্যাড বা কিবোর্ড ব্যবহার করুন। তবুও ভয়েসে বলতে চান?' : 'Warning: people nearby can hear a spoken PIN. The keypad or keyboard is safer. Speak it anyway?');
+      const ok = await confirmDialog(bn ? 'সতর্কতা: পিন মুখে বললে আশেপাশের মানুষ শুনতে পারে' + (m === 'browser' ? ' এবং তা Google-এ যায়' : '') + '। নিরাপদ থাকতে নিচের নম্বর প্যাড ব্যবহার করুন। তবুও ভয়েসে বলতে চান?'
+        : 'Warning: people nearby can hear a spoken PIN' + (m === 'browser' ? ' and it is sent to Google' : '') + '. The keypad is safer. Speak it anyway?');
       if (!ok) { target && target.focus(); return; }
       pinWarned = true;
     }
-    if (!(navigator.mediaDevices && window.MediaRecorder)) { setStatus('error', I.unavailable); target && target.focus(); return; }
     btn.classList.add('listening');
     try {
       setStatus('ready', btn.dataset.prompt, true);
       await speak(btn.dataset.prompt);
       setStatus('listening', null, true);
-      const blob = await record(btn);
-      btn.classList.remove('listening');
-      setStatus('processing', null, true);
-      const fd = new FormData(); fd.append('audio', blob, 'speech.webm'); fd.append('kind', kind);
-      const r = await NirbhorFetch('/api/voice/transcribe', { method: 'POST', body: fd });
-      const res = await r.json().catch(() => ({}));
-      if (r.status === 501) { setStatus('error', I.unavailable); target && target.focus(); return; }
-      if (!r.ok || res.status !== 'recognized') { setStatus('error', bn ? 'ঠিক শুনতে পারিনি। আবার চেষ্টা করুন বা লিখুন।' : 'Could not hear that. Try again or type.'); return; }
+      let res;
+      if (m === 'browser') {
+        const heard = await recognizeInBrowser();
+        if (!heard) { setStatus('error', bn ? 'কিছু শুনতে পাইনি। আবার চেষ্টা করুন বা লিখুন।' : 'Heard nothing. Try again or type.'); return; }
+        setStatus('processing', null, true);
+        const r = await NirbhorFetch('/api/voice/parse', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind, text: heard.text, confidence: heard.confidence }) });
+        res = await r.json().catch(() => ({})); res.text = heard.text;
+        if (!r.ok) { setStatus('error', I.error); return; }
+      } else {
+        const blob = await record(btn);
+        setStatus('processing', null, true);
+        const fd = new FormData(); fd.append('audio', blob, 'speech.webm'); fd.append('kind', kind);
+        const r = await NirbhorFetch('/api/voice/transcribe', { method: 'POST', body: fd });
+        res = await r.json().catch(() => ({}));
+        if (r.status === 501) { setStatus('error', I.unavailable); target && target.focus(); return; }
+        if (!r.ok || res.status !== 'recognized') { setStatus('error', bn ? 'ঠিক শুনতে পারিনি। আবার চেষ্টা করুন বা লিখুন।' : 'Could not hear that. Try again or type.'); return; }
+      }
       await onResult(btn, kind, target, res);
     } catch (e) {
-      setStatus('error', e && e.name === 'NotAllowedError' ? (bn ? 'মাইক্রোফোনের অনুমতি দিন বা লিখে দিন।' : 'Allow the microphone or type instead.') : I.error);
+      const c = e && (e.code || e.name);
+      const msg = { 'not-allowed': bn ? 'মাইক্রোফোনের অনুমতি দিন (ঠিকানার পাশের তালা চিহ্ন) বা লিখে দিন।' : 'Allow the microphone (lock icon by the address bar) or type instead.',
+        NotAllowedError: bn ? 'মাইক্রোফোনের অনুমতি দিন বা লিখে দিন।' : 'Allow the microphone or type instead.',
+        'service-not-allowed': bn ? 'এই ব্রাউজারে ভয়েস বন্ধ আছে। Chrome ব্যবহার করুন বা লিখুন।' : 'Voice is blocked in this browser. Use Chrome or type.',
+        'no-speech': bn ? 'কিছু শুনতে পাইনি। আবার বলুন।' : 'No speech heard. Try again.',
+        network: bn ? 'ইন্টারনেট দরকার। সংযোগ দেখুন বা লিখে দিন।' : 'Internet needed for voice. Check connection or type.',
+        'language-not-supported': bn ? 'এই ডিভাইসে বাংলা ভয়েস সমর্থিত নয়। লিখে দিন।' : 'Bangla voice is not supported here. Type instead.' }[c];
+      setStatus('error', msg || I.error);
     } finally { btn.classList.remove('listening'); }
   }
 

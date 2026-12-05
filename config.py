@@ -24,9 +24,11 @@ def _db_url():
     if not url:
         os.makedirs(os.path.join(BASE_DIR, "instance"), exist_ok=True)
         return "sqlite:///" + os.path.join(BASE_DIR, "instance", "nirbhor.db")
-    # Render / Heroku / Supabase give postgres://, SQLAlchemy needs postgresql://
-    if url.startswith("postgres://"):
-        url = url.replace("postgres://", "postgresql://", 1)
+    # Render / Supabase / Neon give postgres:// or postgresql://. Name the driver explicitly (psycopg2),
+    # because newer SQLAlchemy versions would otherwise look for a different one (psycopg v3).
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            url = "postgresql+psycopg2://" + url[len(prefix):]
     return url
 
 
@@ -67,9 +69,11 @@ class Config:
     NAGAD_PRIVATE_KEY = os.environ.get("NAGAD_PRIVATE_KEY")
 
     # Voice (all local, no paid API)
-    VOICE_ENGINE = os.environ.get("VOICE_ENGINE", "none")  # none | whisper
+    VOICE_ENGINE = os.environ.get("VOICE_ENGINE", "browser")  # browser | whisper | none
     WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small")
     VOICE_MIN_CONFIDENCE = float(os.environ.get("VOICE_MIN_CONFIDENCE", 0.6))
+
+    AUTO_DEMO = os.environ.get("AUTO_DEMO", "0") == "1"  # seed labelled demo data on first start (demo sites only)
 
     # Emergency
     EMERGENCY_CONTACT_PHONE = os.environ.get("EMERGENCY_CONTACT_PHONE", "")
@@ -82,7 +86,7 @@ class Config:
 
 class TestConfig(Config):
     TESTING = True
-    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    SQLALCHEMY_DATABASE_URI = os.environ.get("TEST_DATABASE_URL", "sqlite:///:memory:")
     WTF_CSRF_ENABLED = False
     SECRET_KEY = "test-secret"
     DEMO_MODE = True

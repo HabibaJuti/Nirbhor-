@@ -1,7 +1,7 @@
 Flask>=3.0.3
 Flask-SQLAlchemy>=3.1.1
 Flask-WTF>=1.2.1
-SQLAlchemy>=2.0.44
+SQLAlchemy>=2.0.35
 cryptography>=42
 Pillow>=10.3
 gunicorn>=22

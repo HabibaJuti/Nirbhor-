@@ -7,5 +7,3 @@ instance/
 *.db
 node_modules/
 .pytest_cache/
-*.pem
-*.key

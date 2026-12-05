@@ -65,6 +65,10 @@ def create_app(config_class=Config):
         seed_reference()
         if app.config["ADMIN_PHONE"] and app.config["ADMIN_PIN"]:
             ensure_admin(app.config["ADMIN_PHONE"], app.config["ADMIN_PIN"], app.config["ADMIN_NAME"])
+        if app.config["AUTO_DEMO"] and app.config["DEMO_MODE"]:
+            from .services.demo import ensure_demo_images, seed_full_demo
+            seed_full_demo()
+            ensure_demo_images()
 
     register_cli(app)
     return app

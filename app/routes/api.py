@@ -29,8 +29,12 @@ def upazilas():
 
 @bp.get("/voice/status")
 def voice_status():
-    return jsonify({"stt_engine": current_app.config["VOICE_ENGINE"],
-                    "stt_ready": current_app.config["VOICE_ENGINE"] != "none",
+    eng = current_app.config["VOICE_ENGINE"]
+    return jsonify({"stt_engine": eng,
+                    # server = local Python engine (whisper); browser = Chrome/Edge's built-in recognition (Google);
+                    # none = typing only
+                    "mode": "server" if eng == "whisper" else ("browser" if eng == "browser" else "none"),
+                    "stt_ready": eng == "whisper",
                     "tts_python_ready": tts.available(),
                     "min_confidence": current_app.config["VOICE_MIN_CONFIDENCE"]})
 

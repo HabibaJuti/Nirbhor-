@@ -240,7 +240,8 @@ def test_voice_api(client):
     resp = client.post("/api/voice/transcribe", data={"audio": (io.BytesIO(b"abc"), "s.webm"), "kind": "phone"}, content_type="multipart/form-data")
     assert resp.status_code == 501 and resp.json["status"] == "unavailable"
     assert client.post("/api/voice/transcribe", data={"kind": "phone"}).status_code == 400
-    assert client.get("/api/voice/status").json["stt_ready"] is False
+    st = client.get("/api/voice/status").json
+    assert st["mode"] == "browser" and st["stt_ready"] is False
 
 
 def test_no_old_brand_anywhere(client):
